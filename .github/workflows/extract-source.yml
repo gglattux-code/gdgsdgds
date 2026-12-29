@@ -1,0 +1,32 @@
+name: Extract source archives
+on:
+  push:
+    branches:
+      - fix/rodina-update-2026-12-29
+    paths:
+      - .github/workflows/extract-source.yml
+permissions:
+  contents: read
+  actions: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract RAR archives
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+          mkdir -p /tmp/gamemodes /tmp/modules
+          7z x gamemodes.rar -o/tmp/gamemodes -y
+          7z x modules.rar -o/tmp/modules -y
+          mkdir -p extracted/gamemodes extracted/modules
+          cp -a /tmp/gamemodes/. extracted/gamemodes/
+          cp -a /tmp/modules/. extracted/modules/
+          find extracted -type f | sort > extracted/MANIFEST.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rodina-source-extracted
+          path: extracted/
+          if-no-files-found: error
+          retention-days: 1
