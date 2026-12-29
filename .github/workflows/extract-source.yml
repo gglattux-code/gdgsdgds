@@ -1,32 +1,57 @@
-name: Extract source archives
+name: Build Rodina update package
 on:
   push:
     branches:
       - fix/rodina-update-2026-12-29
     paths:
+      - patches/rodina-update-2026-12-29.patch.b64
+      - CHANGELOG_2026-12-29.md
       - .github/workflows/extract-source.yml
 permissions:
-  contents: read
+  contents: write
   actions: write
 jobs:
-  extract:
+  package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract RAR archives
+      - name: Extract and patch source
+        shell: bash
         run: |
           sudo apt-get update
-          sudo apt-get install -y p7zip-full
-          mkdir -p /tmp/gamemodes /tmp/modules
-          7z x gamemodes.rar -o/tmp/gamemodes -y
-          7z x modules.rar -o/tmp/modules -y
-          mkdir -p extracted/gamemodes extracted/modules
-          cp -a /tmp/gamemodes/. extracted/gamemodes/
-          cp -a /tmp/modules/. extracted/modules/
-          find extracted -type f | sort > extracted/MANIFEST.txt
+          sudo apt-get install -y p7zip-full zip
+          mkdir -p /tmp/rodina-source/gamemodes /tmp/rodina-source/modules
+          7z x gamemodes.rar -o/tmp/rodina-source/gamemodes -y
+          7z x modules.rar -o/tmp/rodina-source/modules -y
+          base64 -d patches/rodina-update-2026-12-29.patch.b64 | gzip -dc > /tmp/rodina-update.patch
+          cd /tmp/rodina-source
+          git apply /tmp/rodina-update.patch
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p rodina-update-2026-12-29/gamemodes/gamemodes
+          mkdir -p rodina-update-2026-12-29/modules/modules/s-battlepass
+          mkdir -p rodina-update-2026-12-29/modules/modules/core/inventory
+          cp /tmp/rodina-source/gamemodes/gamemodes/rodina.pwn rodina-update-2026-12-29/gamemodes/gamemodes/rodina.pwn
+          cp /tmp/rodina-source/modules/modules/itemsinfo.inc rodina-update-2026-12-29/modules/modules/itemsinfo.inc
+          cp /tmp/rodina-source/modules/modules/s-battlepass/main.inc rodina-update-2026-12-29/modules/modules/s-battlepass/main.inc
+          cp /tmp/rodina-source/modules/modules/core/inventory/main.inc rodina-update-2026-12-29/modules/modules/core/inventory/main.inc
+          cp README_UPDATE.txt rodina-update-2026-12-29/README.txt
+          cp CHANGELOG_2026-12-29.md rodina-update-2026-12-29/CHANGELOG_2026-12-29.md
+          zip -qr rodina-update-2026-12-29.zip rodina-update-2026-12-29
+      - name: Commit patch archive
+        shell: bash
+        run: |
+          git config user.name "rodina-update-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add rodina-update-2026-12-29.zip
+          if git diff --cached --quiet; then
+            echo "No archive changes to commit."
+            exit 0
+          fi
+          git commit -m "Build Rodina update package 2026-12-29"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:
-          name: rodina-source-extracted
-          path: extracted/
+          name: rodina-update-2026-12-29
+          path: rodina-update-2026-12-29.zip
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
