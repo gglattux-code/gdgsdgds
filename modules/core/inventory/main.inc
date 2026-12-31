@@ -15,16 +15,16 @@ stock GetInvSet(playerid)
 cmd:cheeps(playerid) eatcheeps(playerid);
 stock eatcheeps(playerid)
 {
-	if(GetCount(playerid, 18) < 1) return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}У вас нет чипсов!");
+	if(GetCount(playerid, 18) < 1) return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г“ ГўГ Г± Г­ГҐГІ Г·ГЁГЇГ±Г®Гў!");
 	if(PI[playerid][pHeal])
-		return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}В больнице нельзя!");
+		return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г‚ ГЎГ®Г«ГјГ­ГЁГ¶ГҐ Г­ГҐГ«ГјГ§Гї!");
 
-    if(Int_GetPlayerData(playerid, "itemtime") > Global_Time) return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}Между использованием предметов должно пройти 3 секунды!");
+    if(Int_GetPlayerData(playerid, "itemtime") > Global_Time) return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЊГҐГ¦Г¤Гі ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐГ¬ ГЇГ°ГҐГ¤Г¬ГҐГІГ®Гў Г¤Г®Г«Г¦Г­Г® ГЇГ°Г®Г©ГІГЁ 3 Г±ГҐГЄГіГ­Г¤Г»!");
     SetPVarInt(playerid, "itemtime", Global_Time+3);
 
 	new Float:Health;
 	GetPlayerHealth(playerid,Health);
-	f(global_str, 100, "%s скушал(а) пачку чипсов", PN(playerid));
+	f(global_str, 100, "%s Г±ГЄГіГёГ Г«(Г ) ГЇГ Г·ГЄГі Г·ГЁГЇГ±Г®Гў", PN(playerid));
 	ProxDetector(25.0, playerid, global_str, COLOR_PURPLE);
 	if(Fullness[playerid] <= 95) GiveFullness(playerid,2);
 	else SetFullness(playerid, 100);
@@ -34,16 +34,16 @@ stock eatcheeps(playerid)
 }
 cmd:jfish(playerid)
 {
-    if(GetCount(playerid, 549) < 1) return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}У вас нет жареной рыбы!");
+    if(GetCount(playerid, 549) < 1) return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г“ ГўГ Г± Г­ГҐГІ Г¦Г Г°ГҐГ­Г®Г© Г°Г»ГЎГ»!");
     if(PI[playerid][pHeal])
-		return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}В больнице нельзя!");
+		return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г‚ ГЎГ®Г«ГјГ­ГЁГ¶ГҐ Г­ГҐГ«ГјГ§Гї!");
 
-    if(Int_GetPlayerData(playerid, "itemtime") > Global_Time) return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}Между использованием предметов должно пройти 3 секунды!");
+    if(Int_GetPlayerData(playerid, "itemtime") > Global_Time) return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЊГҐГ¦Г¤Гі ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐГ¬ ГЇГ°ГҐГ¤Г¬ГҐГІГ®Гў Г¤Г®Г«Г¦Г­Г® ГЇГ°Г®Г©ГІГЁ 3 Г±ГҐГЄГіГ­Г¤Г»!");
     SetPVarInt(playerid, "itemtime", Global_Time+3);
 
 	new Float:Health;
 	GetPlayerHealth(playerid,Health);
-	f(global_str, 100, "%s съел(а) жареную рыбу", PN(playerid));
+	f(global_str, 100, "%s Г±ГєГҐГ«(Г ) Г¦Г Г°ГҐГ­ГіГѕ Г°Г»ГЎГі", PN(playerid));
 	ProxDetector(25.0, playerid, global_str, COLOR_PURPLE);
 	if(Fullness[playerid] <= 95) GiveFullness(playerid,4);
 	else SetFullness(playerid, 100);
@@ -95,7 +95,7 @@ stock GiveColorCell(playerid)
 		}
 
 		new vehicle = GetPlayerVehicleID(playerid), veh = GetVehicleID(vehicle);
-		if((item >= 7747 && item <= 7751) or IsALimitedKangaroo(item) or item == 4125 or item == 6518 or TextFind(ItemsInfo[item][itemName], "Виз. тюнинг") or TextFind(ItemsInfo[item][itemName], "Капот для ") or TextFind(ItemsInfo[item][itemName], "Спойлер для ") or TextFind(ItemsInfo[item][itemName], "Выхлоп для ") or (item >= 1030 && item <= 1071) or (item >= 2563 && item <= 2579) or (item >= 7123 && item <= 7133))
+		if((item >= 7747 && item <= 7751) or IsALimitedKangaroo(item) or item == 4125 or item == 6518 or TextFind(ItemsInfo[item][itemName], "Г‚ГЁГ§. ГІГѕГ­ГЁГ­ГЈ") or TextFind(ItemsInfo[item][itemName], "ГЉГ ГЇГ®ГІ Г¤Г«Гї ") or TextFind(ItemsInfo[item][itemName], "Г‘ГЇГ®Г©Г«ГҐГ° Г¤Г«Гї ") or TextFind(ItemsInfo[item][itemName], "Г‚Г»ГµГ«Г®ГЇ Г¤Г«Гї ") or (item >= 1030 && item <= 1071) or (item >= 2563 && item <= 2579) or (item >= 7123 && item <= 7133))
 		{
 			new carcell = -1;
 
@@ -319,10 +319,10 @@ stock PutVehAcc(playerid, vehicleid, click)
 			if(CarInfo[vehId][cInvCell][i+10] != 0)
 				list[0]++;
 		}
-		if(CheckInstallComponent(GetVehicleID(GetPlayerVehicleID(playerid)), Inventory[playerid][0][id]) != -1) return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}Предмет этого типа уже установлен");
+		if(CheckInstallComponent(GetVehicleID(GetPlayerVehicleID(playerid)), Inventory[playerid][0][id]) != -1) return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЏГ°ГҐГ¤Г¬ГҐГІ ГЅГІГ®ГЈГ® ГІГЁГЇГ  ГіГ¦ГҐ ГіГ±ГІГ Г­Г®ГўГ«ГҐГ­");
 		
 		if(list[0] == 10)
-			return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}Не хватает места!");
+			return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЌГҐ ГµГўГ ГІГ ГҐГІ Г¬ГҐГ±ГІГ !");
 
 		carcell = list[1];
 	}
@@ -433,27 +433,27 @@ public: IsPlayerInZone(playerid, Float:minX, Float:minY, Float:maxX, Float:maxY)
 
 cmd:trade(playerid, data[])
 {
-	if(PI[playerid][pLevel] < 2) return SCM(playerid, COLOR_RED, "[Ошибка]{FFFFFF} Функция обмена товарами доступна со 2-го уровня.");
-	else if(!(GetDataTrade(playerid, tradePlayer) == INVALID_PLAYER_ID)) return SCM(playerid, COLOR_RED, "[Ошибка]{FFFFFF} Вы уже с кем-то торгуетесь!");
+	if(PI[playerid][pLevel] < 2) return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ]{FFFFFF} Г”ГіГ­ГЄГ¶ГЁГї Г®ГЎГ¬ГҐГ­Г  ГІГ®ГўГ Г°Г Г¬ГЁ Г¤Г®Г±ГІГіГЇГ­Г  Г±Г® 2-ГЈГ® ГіГ°Г®ГўГ­Гї.");
+	else if(!(GetDataTrade(playerid, tradePlayer) == INVALID_PLAYER_ID)) return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ]{FFFFFF} Г‚Г» ГіГ¦ГҐ Г± ГЄГҐГ¬-ГІГ® ГІГ®Г°ГЈГіГҐГІГҐГ±Гј!");
 	
 	extract data -> new player:target; else
-		return SCM(playerid, COLOR_RED, "[Информация] {FFFFFF}Используй: /trade [ID]");
+		return SCM(playerid, COLOR_RED, "[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}Г€Г±ГЇГ®Г«ГјГ§ГіГ©: /trade [ID]");
 
 	
 
 	if(!SettingData[target][sdActionTrade]) 
-		return SCM(playerid, COLOR_OLDRED, "[Ошибка] {FFFFFF}Данный игрок отключил возможность предложения об обмене!");
+		return SCM(playerid, COLOR_OLDRED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г„Г Г­Г­Г»Г© ГЁГЈГ°Г®ГЄ Г®ГІГЄГ«ГѕГ·ГЁГ« ГўГ®Г§Г¬Г®Г¦Г­Г®Г±ГІГј ГЇГ°ГҐГ¤Г«Г®Г¦ГҐГ­ГЁГї Г®ГЎ Г®ГЎГ¬ГҐГ­ГҐ!");
 	
 	if(PI[playerid][pDemorgan] or PI[target][pDemorgan])
-    	return SCM(playerid, COLOR_OLDRED, "[Ошибка] {FFFFFF}Вы не можете обмениваться/передавать вещи в этом месте!");
+    	return SCM(playerid, COLOR_OLDRED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г‚Г» Г­ГҐ Г¬Г®Г¦ГҐГІГҐ Г®ГЎГ¬ГҐГ­ГЁГўГ ГІГјГ±Гї/ГЇГҐГ°ГҐГ¤Г ГўГ ГІГј ГўГҐГ№ГЁ Гў ГЅГІГ®Г¬ Г¬ГҐГ±ГІГҐ!");
 
 	else if(tradeopen{playerid} or tradeopen{target}) return false;
 	
-	else if(!(GetDataTrade(target, tradePlayer) == INVALID_PLAYER_ID)) return SCM(playerid, COLOR_RED, "[Ошибка]{FFFFFF} Игрок уже торгует!");
+	else if(!(GetDataTrade(target, tradePlayer) == INVALID_PLAYER_ID)) return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ]{FFFFFF} Г€ГЈГ°Г®ГЄ ГіГ¦ГҐ ГІГ®Г°ГЈГіГҐГІ!");
 	
-	else if(GetDataTrade(target, tradeLastTime) > Global_Time) return SCMF(playerid, COLOR_RED, "[Ошибка]{FFFFFF} Игрок совсем недавно совершал торговлю. Подождите ещё %d секунд", GetDataTrade(target, tradeLastTime) - Global_Time);
+	else if(GetDataTrade(target, tradeLastTime) > Global_Time) return SCMF(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ]{FFFFFF} Г€ГЈГ°Г®ГЄ Г±Г®ГўГ±ГҐГ¬ Г­ГҐГ¤Г ГўГ­Г® Г±Г®ГўГҐГ°ГёГ Г« ГІГ®Г°ГЈГ®ГўГ«Гѕ. ГЏГ®Г¤Г®Г¦Г¤ГЁГІГҐ ГҐГ№Вё %d Г±ГҐГЄГіГ­Г¤", GetDataTrade(target, tradeLastTime) - Global_Time);
 	
-	SCMF(playerid, COLOR_YELLOW, "Вы предложили %s[%d] совершить торговлю, ожидайте ответа!", PN(target), target);
+	SCMF(playerid, COLOR_YELLOW, "Г‚Г» ГЇГ°ГҐГ¤Г«Г®Г¦ГЁГ«ГЁ %s[%d] Г±Г®ГўГҐГ°ГёГЁГІГј ГІГ®Г°ГЈГ®ГўГ«Гѕ, Г®Г¦ГЁГ¤Г Г©ГІГҐ Г®ГІГўГҐГІГ !", PN(target), target);
 
 	SetDataTrade(target, tradeTime, 10);
 	SetDataTrade(target, tradeAccept, 0);
@@ -461,7 +461,7 @@ cmd:trade(playerid, data[])
 	SetDataTrade(playerid, tradePlayer, target);
 	SetDataTrade(playerid, tradeSendTrade, true);
 	SetDataTrade(target, tradeTimer, CallTimeOutFunction("UpdateTrade", 1000, true, "d", target));
-	return SPDF(target, 7372, DIALOG_STYLE_MSGBOX, "{AFAFAF}Торговля", "{FFFFFF}Игрок %s[%d] предлагает вам торговлю.\nУ вас есть 10 секунд на ответ", "Принять", "Отмена", PN(playerid), playerid);
+	return SPDF(target, 7372, DIALOG_STYLE_MSGBOX, "{AFAFAF}Г’Г®Г°ГЈГ®ГўГ«Гї", "{FFFFFF}Г€ГЈГ°Г®ГЄ %s[%d] ГЇГ°ГҐГ¤Г«Г ГЈГ ГҐГІ ГўГ Г¬ ГІГ®Г°ГЈГ®ГўГ«Гѕ.\nГ“ ГўГ Г± ГҐГ±ГІГј 10 Г±ГҐГЄГіГ­Г¤ Г­Г  Г®ГІГўГҐГІ", "ГЏГ°ГЁГ­ГїГІГј", "ГЋГІГ¬ГҐГ­Г ", PN(playerid), playerid);
 }
 
 public: UpdateTrade(playerid)
@@ -474,7 +474,7 @@ public: UpdateTrade(playerid)
 
 	switch time do
 	{
-		case 1..10: SPDF(playerid, 7372, DIALOG_STYLE_MSGBOX, "{AFAFAF}Торговля", "{FFFFFF}Игрок %s[%d] предлагает вам торговлю.\nУ вас есть %d секунд на ответ", "Принять", "Отмена", PN(id), id, time);
+		case 1..10: SPDF(playerid, 7372, DIALOG_STYLE_MSGBOX, "{AFAFAF}Г’Г®Г°ГЈГ®ГўГ«Гї", "{FFFFFF}Г€ГЈГ°Г®ГЄ %s[%d] ГЇГ°ГҐГ¤Г«Г ГЈГ ГҐГІ ГўГ Г¬ ГІГ®Г°ГЈГ®ГўГ«Гѕ.\nГ“ ГўГ Г± ГҐГ±ГІГј %d Г±ГҐГЄГіГ­Г¤ Г­Г  Г®ГІГўГҐГІ", "ГЏГ°ГЁГ­ГїГІГј", "ГЋГІГ¬ГҐГ­Г ", PN(id), id, time);
 		default: AcceptTrade(playerid, false);
 	}
 }
@@ -489,7 +489,7 @@ stock AcceptTrade(playerid, bool:status = false)
 
 		if(!(target == INVALID_PLAYER_ID))
 			SetDataTrade(target, tradePlayer, INVALID_PLAYER_ID),
-			SCMF(target, COLOR_YELLOW, "Игрок %s[%d] отказался от вашего предложения торговли.", PN(playerid), playerid);
+			SCMF(target, COLOR_YELLOW, "Г€ГЈГ°Г®ГЄ %s[%d] Г®ГІГЄГ Г§Г Г«Г±Гї Г®ГІ ГўГ ГёГҐГЈГ® ГЇГ°ГҐГ¤Г«Г®Г¦ГҐГ­ГЁГї ГІГ®Г°ГЈГ®ГўГ«ГЁ.", PN(playerid), playerid);
 
 		SetDataTrade(playerid, tradePlayer, INVALID_PLAYER_ID);
 		ShowPlayerDialog(playerid, -1, 0, " ", " ", " ", " ");
@@ -567,10 +567,10 @@ stock HideTrade(playerid, reason = 0)
 
 	if(reason)
 	{
-		SCM(playerid, COLOR_OLDRED, "Вы отменили сделку");
+		SCM(playerid, COLOR_OLDRED, "Г‚Г» Г®ГІГ¬ГҐГ­ГЁГ«ГЁ Г±Г¤ГҐГ«ГЄГі");
 		new target = GetDataTrade(playerid, tradePlayer);
 		if(!(target == INVALID_PLAYER_ID))
-			SCMF(target, COLOR_OLDRED, "%s[%d] отменил сделку", PN(playerid), playerid),
+			SCMF(target, COLOR_OLDRED, "%s[%d] Г®ГІГ¬ГҐГ­ГЁГ« Г±Г¤ГҐГ«ГЄГі", PN(playerid), playerid),
 			HideTrade(target), CancelSelectTextDraw(target),
 			SetDataTrade(target, tradePlayer, INVALID_PLAYER_ID),
 			SetDataTrade(target, tradeSendTrade, false);
@@ -624,22 +624,22 @@ stock TradeSlotUpdate(playerid, td, item, slot)
 
 cmd:balon(playerid, params[])
 {
-	if(GetCount(playerid, 7332) < 1) return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}У вас нет балончика с краской");
-	SPD(playerid,2393,1, "Введите цвет","{FFFFFF}Введите цвет 1 и цвет 2 через запятую\n{9ACD32}- Пример: {0AD6FF}132,132","Далее", "Отмена");
+	if(GetCount(playerid, 7332) < 1) return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г“ ГўГ Г± Г­ГҐГІ ГЎГ Г«Г®Г­Г·ГЁГЄГ  Г± ГЄГ°Г Г±ГЄГ®Г©");
+	SPD(playerid,2393,1, "Г‚ГўГҐГ¤ГЁГІГҐ Г¶ГўГҐГІ","{FFFFFF}Г‚ГўГҐГ¤ГЁГІГҐ Г¶ГўГҐГІ 1 ГЁ Г¶ГўГҐГІ 2 Г·ГҐГ°ГҐГ§ Г§Г ГЇГїГІГіГѕ\n{9ACD32}- ГЏГ°ГЁГ¬ГҐГ°: {0AD6FF}132,132","Г„Г Г«ГҐГҐ", "ГЋГІГ¬ГҐГ­Г ");
 	return 1;
 }
 cmd:checkinv(playerid, params[])
 {
 	new id;
-    if(sscanf(params,"d",id)) return SCM(playerid, COLOR_OLDRED, "Используй: /checkinv [id]");
-    if(!pTemp[id][tAuthorized]) return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}Игрока нет в сети!");
+    if(sscanf(params,"d",id)) return SCM(playerid, COLOR_OLDRED, "Г€Г±ГЇГ®Г«ГјГ§ГіГ©: /checkinv [id]");
+    if(!pTemp[id][tAuthorized]) return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г€ГЈГ°Г®ГЄГ  Г­ГҐГІ Гў Г±ГҐГІГЁ!");
     CheckItemInv(playerid, id);
 	return 1;
 }
 
 stock CheckItemInv(playerid, giveplayerid)
 {
-	global_str = "{ffcd66}[слот] Название\t{ffcd66}Количество\n";
+	global_str = "{ffcd66}[Г±Г«Г®ГІ] ГЌГ Г§ГўГ Г­ГЁГҐ\t{ffcd66}ГЉГ®Г«ГЁГ·ГҐГ±ГІГўГ®\n";
 	
 	
 	for(new i; i < PI[playerid][pInvCell]; i ++)
@@ -650,18 +650,18 @@ stock CheckItemInv(playerid, giveplayerid)
 		if(Inventory[giveplayerid][1][i] == 1)
 			f(global_str, sizeof(global_str), "%s\n{FFFFFF}[%d] %s%s\t \n", global_str, i, ItemsInfo[Inventory[giveplayerid][0][i]][itemName], Inventory[giveplayerid][4][i] ? (str_f(" (+%d)", Inventory[giveplayerid][4][i])):"");
 		else 
-			f(global_str, sizeof(global_str), "%s\n{FFFFFF}[%d] %s%s\t{9090dd}[%d шт.]\n", global_str, i, ItemsInfo[Inventory[giveplayerid][0][i]][itemName], Inventory[giveplayerid][4][i] ? (str_f(" (+%d)", Inventory[giveplayerid][4][i])):"", Inventory[giveplayerid][1][i]);
+			f(global_str, sizeof(global_str), "%s\n{FFFFFF}[%d] %s%s\t{9090dd}[%d ГёГІ.]\n", global_str, i, ItemsInfo[Inventory[giveplayerid][0][i]][itemName], Inventory[giveplayerid][4][i] ? (str_f(" (+%d)", Inventory[giveplayerid][4][i])):"", Inventory[giveplayerid][1][i]);
 	}
 	
 	format(mysql_string, 64, "{b59d4f}%s [ID:%d]", PN(giveplayerid), giveplayerid);
 	
-	return SPD(playerid, 0, DIALOG_STYLE_TABLIST_HEADERS, mysql_string, global_str, "Выход", "");
+	return SPD(playerid, 0, DIALOG_STYLE_TABLIST_HEADERS, mysql_string, global_str, "Г‚Г»ГµГ®Г¤", "");
 }
 
 cmd:removeitem(playerid, data[])
 {
    	extract data -> new player:id, slot; else 
-		return SCM(playerid, COLOR_OLDRED, "Используй: /removeitem [id] [slot]");
+		return SCM(playerid, COLOR_OLDRED, "Г€Г±ГЇГ®Г«ГјГ§ГіГ©: /removeitem [id] [slot]");
 	
 	slot -= 1;
 
@@ -669,7 +669,7 @@ cmd:removeitem(playerid, data[])
 		return false;
 
 	else if(GetInvSet(playerid) >= PI[playerid][pInvCell])
-		return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}У вас не хватает места в инвентаре!");
+		return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г“ ГўГ Г± Г­ГҐ ГµГўГ ГІГ ГҐГІ Г¬ГҐГ±ГІГ  Гў ГЁГ­ГўГҐГ­ГІГ Г°ГҐ!");
 
 	else if(!(0 <= slot <= PI[id][pInvCell])) 
 		return false;
@@ -677,9 +677,9 @@ cmd:removeitem(playerid, data[])
 	else if(!Inventory[id][0][slot])
 		return false;
 	
-	SCMF(id, COLOR_RED, "A: %s забрал у вас %s (%d шт.)", PN(playerid), ItemsInfo[Inventory[id][0][slot]][itemName], Inventory[id][1][slot]);
-	SCMF(playerid, COLOR_GREEN, "Вы успешно забрали у %s %s (%d шт.) из слота %d!", PN(id), ItemsInfo[Inventory[id][0][slot]][itemName], Inventory[id][1][slot], slot + 1 );
-	SAMF(COLOR_OLDRED, "[%s] забрал у игрока %s[%d] предмет %s (%d шт.) из слота %d", PN(playerid), PN(id), id, ItemsInfo[Inventory[id][0][slot]][itemName], Inventory[id][1][slot], slot + 1);
+	SCMF(id, COLOR_RED, "A: %s Г§Г ГЎГ°Г Г« Гі ГўГ Г± %s (%d ГёГІ.)", PN(playerid), ItemsInfo[Inventory[id][0][slot]][itemName], Inventory[id][1][slot]);
+	SCMF(playerid, COLOR_GREEN, "Г‚Г» ГіГ±ГЇГҐГёГ­Г® Г§Г ГЎГ°Г Г«ГЁ Гі %s %s (%d ГёГІ.) ГЁГ§ Г±Г«Г®ГІГ  %d!", PN(id), ItemsInfo[Inventory[id][0][slot]][itemName], Inventory[id][1][slot], slot + 1 );
+	SAMF(COLOR_OLDRED, "[%s] Г§Г ГЎГ°Г Г« Гі ГЁГЈГ°Г®ГЄГ  %s[%d] ГЇГ°ГҐГ¤Г¬ГҐГІ %s (%d ГёГІ.) ГЁГ§ Г±Г«Г®ГІГ  %d", PN(playerid), PN(id), id, ItemsInfo[Inventory[id][0][slot]][itemName], Inventory[id][1][slot], slot + 1);
 	
 	AddItem(playerid, Inventory[id][0][slot], Inventory[id][1][slot], Inventory[id][2][slot], Inventory[id][3][slot], Inventory[id][4][slot], Inventory[id][5][slot]);
 	Inventory[id][0][slot] = Inventory[id][1][slot] = Inventory[id][2][slot] = Inventory[id][3][slot] = Inventory[id][4][slot] = Inventory[id][5][slot] = Inventory[id][6][slot] = 0;
@@ -692,17 +692,17 @@ cmd:removeitem(playerid, data[])
 cmd:removeinv(playerid, data[])
 {
 	extract data -> new player:id; else
-		return SCM(playerid, COLOR_OLDRED, "Используйте: /removeinv [id игрока]");
+		return SCM(playerid, COLOR_OLDRED, "Г€Г±ГЇГ®Г«ГјГ§ГіГ©ГІГҐ: /removeinv [id ГЁГЈГ°Г®ГЄГ ]");
 
 	if(!IsPlayerOnline(id))
 		return false;
 
 	for(new i; i < PI[id][pInvCell]; i++) ClearItem(id, i, Inventory[id][1][i]);
 	
-	SCMF(playerid, -1, "Действие выполнено, вы удалили инвентарь игроку %s", PN(id));
-	SCMF(id, COLOR_OLDRED, "[Информация] {FFFFFF}Ваш инвентарь был полностью очищен за нарушение правил сервера! [%s]", PN(playerid));
+	SCMF(playerid, -1, "Г„ГҐГ©Г±ГІГўГЁГҐ ГўГ»ГЇГ®Г«Г­ГҐГ­Г®, ГўГ» ГіГ¤Г Г«ГЁГ«ГЁ ГЁГ­ГўГҐГ­ГІГ Г°Гј ГЁГЈГ°Г®ГЄГі %s", PN(id));
+	SCMF(id, COLOR_OLDRED, "[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}Г‚Г Гё ГЁГ­ГўГҐГ­ГІГ Г°Гј ГЎГ»Г« ГЇГ®Г«Г­Г®Г±ГІГјГѕ Г®Г·ГЁГ№ГҐГ­ Г§Г  Г­Г Г°ГіГёГҐГ­ГЁГҐ ГЇГ°Г ГўГЁГ« Г±ГҐГ°ГўГҐГ°Г ! [%s]", PN(playerid));
 	
-	format(global_str, 150, "A: %s очистил инвентарь %s", PN(playerid), PN(id));
+	format(global_str, 150, "A: %s Г®Г·ГЁГ±ГІГЁГ« ГЁГ­ГўГҐГ­ГІГ Г°Гј %s", PN(playerid), PN(id));
 	SendAdminsMessage(COLOR_GREY, global_str);
 
 	Inventory[id][0][0] = 26;
@@ -811,7 +811,7 @@ stock ShowInvent(playerid)
     InventoryFullDebug(playerid);
     
 	if(!GetInventoryType(playerid, E_INVENTORY_TYPE_NONE) && GetPlayerLauncher(playerid) != 2) 
-		return SCM(playerid, COLOR_OLDRED, "[Ошибка] {FFFFFF}У вас уже открыт инвентарь!");
+		return SCM(playerid, COLOR_OLDRED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г“ ГўГ Г± ГіГ¦ГҐ Г®ГІГЄГ°Г»ГІ ГЁГ­ГўГҐГ­ГІГ Г°Гј!");
 
 	else if(IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 		AksDel[playerid][5] = 1, RemovePlayerAttachedObject(playerid, 5), SpeedometrSetting(playerid);
@@ -898,7 +898,7 @@ stock ShowInventoryTextDraw(playerid, Float:X, Float:Y)
 	}
 	else
 	{
-		for(new i, titleName[2][32] = {"ТЕХНИЧЕСКИЕ МОДИЦИКАЦИИ", "ВИЗУАЛЬНЫЕ МОДИЦИКАЦИИ"}; i < 2; i++)
+		for(new i, titleName[2][32] = {"Г’Г…Г•ГЌГ€Г—Г…Г‘ГЉГ€Г… ГЊГЋГ„Г€Г–Г€ГЉГЂГ–Г€Г€", "Г‚Г€Г‡Г“ГЂГ‹ГњГЌГ›Г… ГЊГЋГ„Г€Г–Г€ГЉГЂГ–Г€Г€"}; i < 2; i++)
         {
             CarInvTextDraws[playerid][0 + i] = CreatePlayerTextDraw(playerid, X - 275.447037, Y + 132.70459 + (i == 1 ? 65.86911 : 0.0), FixText(titleName[i]));
             PlayerTextDrawLetterSize(playerid, CarInvTextDraws[playerid][0 + i], 0.150558, 0.752790);
@@ -915,7 +915,7 @@ stock ShowInventoryTextDraw(playerid, Float:X, Float:Y)
             PlayerTextDrawSetSelectable(playerid, CarInvTextDraws[playerid][0 + i], 0);
         }
 
-		for(new i, improveName[4][24] = {"МОЩНОСТЬ", "УСТОЙЧИВОСТЬ", "УСКОРЕНИЕ", "МАКС. СКОРОСТЬ"}, vehicleHandlingId[] = {11, 17, 10, 9}; i < 4; i++) 
+		for(new i, improveName[4][24] = {"ГЊГЋГ™ГЌГЋГ‘Г’Гњ", "Г“Г‘Г’ГЋГ‰Г—Г€Г‚ГЋГ‘Г’Гњ", "Г“Г‘ГЉГЋГђГ…ГЌГ€Г…", "ГЊГЂГЉГ‘. Г‘ГЉГЋГђГЋГ‘Г’Гњ"}, vehicleHandlingId[] = {11, 17, 10, 9}; i < 4; i++) 
         {
             for(new idx; idx < 2; idx++)
             {
@@ -1030,7 +1030,7 @@ stock ShowInventoryPage(playerid, Float:X, Float:Y, type = E_INVENTORY_TYPE_PLAY
 	PlayerTextDrawSetProportional(playerid, InvBorderTD[playerid][12], 1);
 	PlayerTextDrawSetSelectable(playerid, InvBorderTD[playerid][12], 0);
 
-	InvBorderTD[playerid][11] = CreatePlayerTextDraw(playerid, 327.157349, 123.036118, FixText("ИНВЕНТАРЬ")); 
+	InvBorderTD[playerid][11] = CreatePlayerTextDraw(playerid, 327.157349, 123.036118, FixText("Г€ГЌГ‚Г…ГЌГ’ГЂГђГњ")); 
 	PlayerTextDrawLetterSize(playerid, InvBorderTD[playerid][11], 0.205200, 1.231199);
 	PlayerTextDrawTextSize(playerid, InvBorderTD[playerid][11], 1280.000000, 1280.000000);
 	PlayerTextDrawAlignment(playerid, InvBorderTD[playerid][11], 1);
@@ -1072,7 +1072,7 @@ stock ShowInventoryPage(playerid, Float:X, Float:Y, type = E_INVENTORY_TYPE_PLAY
 	PlayerTextDrawSetProportional(playerid, InvBorderTD[playerid][9], 1);
 	PlayerTextDrawSetSelectable(playerid, InvBorderTD[playerid][9], 1);
 
-	InvBorderTD[playerid][8] = CreatePlayerTextDraw(playerid, 465.086548, 343.401093, FixText("ЗАКРЫТЬ")); 
+	InvBorderTD[playerid][8] = CreatePlayerTextDraw(playerid, 465.086548, 343.401093, FixText("Г‡ГЂГЉГђГ›Г’Гњ")); 
     PlayerTextDrawLetterSize(playerid, InvBorderTD[playerid][8], 0.138141, 0.828844);
     PlayerTextDrawTextSize(playerid, InvBorderTD[playerid][8], 1280.000000, 1280.000000);
     PlayerTextDrawAlignment(playerid, InvBorderTD[playerid][8], 2);
@@ -1100,7 +1100,7 @@ stock ShowInventoryPage(playerid, Float:X, Float:Y, type = E_INVENTORY_TYPE_PLAY
 	PlayerTextDrawSetProportional(playerid, InvBorderTD[playerid][7], 1);
 	PlayerTextDrawSetSelectable(playerid, InvBorderTD[playerid][7], 1);
 
-	InvBorderTD[playerid][6] = CreatePlayerTextDraw(playerid, 479.413330, 124.575111, FixText("Р")); 
+	InvBorderTD[playerid][6] = CreatePlayerTextDraw(playerid, 479.413330, 124.575111, FixText("Гђ")); 
 	PlayerTextDrawLetterSize(playerid, InvBorderTD[playerid][6], 0.153900, 0.923399);
 	PlayerTextDrawTextSize(playerid, InvBorderTD[playerid][6], 1280.000000, 1280.000000);
 	PlayerTextDrawAlignment(playerid, InvBorderTD[playerid][6], 2);
@@ -1128,7 +1128,7 @@ stock ShowInventoryPage(playerid, Float:X, Float:Y, type = E_INVENTORY_TYPE_PLAY
 	PlayerTextDrawSetProportional(playerid, InvBorderTD[playerid][5], 1);
 	PlayerTextDrawSetSelectable(playerid, InvBorderTD[playerid][5], 1);
 
-	InvBorderTD[playerid][4] = CreatePlayerTextDraw(playerid, 462.773346, 124.575005, FixText("П")); 
+	InvBorderTD[playerid][4] = CreatePlayerTextDraw(playerid, 462.773346, 124.575005, FixText("ГЏ")); 
     PlayerTextDrawLetterSize(playerid, InvBorderTD[playerid][4], 0.153900, 0.923400);
     PlayerTextDrawTextSize(playerid, InvBorderTD[playerid][4], 1280.000000, 1280.000000);
     PlayerTextDrawAlignment(playerid, InvBorderTD[playerid][4], 2);
@@ -1156,7 +1156,7 @@ stock ShowInventoryPage(playerid, Float:X, Float:Y, type = E_INVENTORY_TYPE_PLAY
 	PlayerTextDrawSetProportional(playerid, InvBorderTD[playerid][3], 1);
 	PlayerTextDrawSetSelectable(playerid, InvBorderTD[playerid][3], 1);
 
-	InvBorderTD[playerid][2] = CreatePlayerTextDraw(playerid, 446.133362, 124.575005, FixText("Ц")); 
+	InvBorderTD[playerid][2] = CreatePlayerTextDraw(playerid, 446.133362, 124.575005, FixText("Г–")); 
     PlayerTextDrawLetterSize(playerid, InvBorderTD[playerid][2], 0.153900, 0.923400);
     PlayerTextDrawTextSize(playerid, InvBorderTD[playerid][2], 1280.000000, 1280.000000);
     PlayerTextDrawAlignment(playerid, InvBorderTD[playerid][2], 2);
@@ -1297,7 +1297,7 @@ stock ShowInventoryPage(playerid, Float:X, Float:Y, type = E_INVENTORY_TYPE_PLAY
 		PlayerTextDrawSetProportional(playerid, InvBorderTD[playerid][13], 1);
 		PlayerTextDrawSetSelectable(playerid, InvBorderTD[playerid][13], 1);
 
-		InvBorderTD[playerid][14] = CreatePlayerTextDraw(playerid, 343.980164, 343.401031, !(HouseEntered[playerid] == -1) ? FixText("ШКАФ") : (FixText("БУМАЖНИК")));  
+		InvBorderTD[playerid][14] = CreatePlayerTextDraw(playerid, 343.980164, 343.401031, !(HouseEntered[playerid] == -1) ? FixText("ГГЉГЂГ”") : (FixText("ГЃГ“ГЊГЂГ†ГЌГ€ГЉ")));  
 		PlayerTextDrawLetterSize(playerid, InvBorderTD[playerid][14], 0.138140, 0.828842);
 		PlayerTextDrawTextSize(playerid, InvBorderTD[playerid][14], 1280.000000, 1280.000000);
 		PlayerTextDrawAlignment(playerid, InvBorderTD[playerid][14], 2);
@@ -1318,12 +1318,12 @@ stock ShowInventoryPage(playerid, Float:X, Float:Y, type = E_INVENTORY_TYPE_PLAY
 		else if(musorka[playerid] != -1) {
 			PlayerTextDrawShow(playerid, InvBorderTD[playerid][13]);
 			PlayerTextDrawShow(playerid, InvBorderTD[playerid][14]);
-			PlayerTextDrawSetString(playerid, InvBorderTD[playerid][14], FixText("МУСОРКА"));
+			PlayerTextDrawSetString(playerid, InvBorderTD[playerid][14], FixText("ГЊГ“Г‘ГЋГђГЉГЂ"));
 		}
 		else {
 			PlayerTextDrawShow(playerid, InvBorderTD[playerid][13]);
 			PlayerTextDrawShow(playerid, InvBorderTD[playerid][14]);
-			PlayerTextDrawSetString(playerid, InvBorderTD[playerid][14], FixText("БУМАЖНИК"));
+			PlayerTextDrawSetString(playerid, InvBorderTD[playerid][14], FixText("ГЃГ“ГЊГЂГ†ГЌГ€ГЉ"));
 		}
 	}
 	
@@ -1491,7 +1491,7 @@ cmd:invent(playerid)
 {
     if(Fishing[playerid][2]) return false;
     if(Int_GetPlayerData(playerid, "InvLastOpen") > Global_Time)
-        return SCMF(playerid, COLOR_RED, "Нельзя так быстро открывать инвентарь, подождите еще %i сек.", Int_GetPlayerData(playerid, "InvLastOpen") - Global_Time);
+        return SCMF(playerid, COLOR_RED, "ГЌГҐГ«ГјГ§Гї ГІГ ГЄ ГЎГ»Г±ГІГ°Г® Г®ГІГЄГ°Г»ГўГ ГІГј ГЁГ­ГўГҐГ­ГІГ Г°Гј, ГЇГ®Г¤Г®Г¦Г¤ГЁГІГҐ ГҐГ№ГҐ %i Г±ГҐГЄ.", Int_GetPlayerData(playerid, "InvLastOpen") - Global_Time);
     if(InventoryOpenPending[playerid]) return true;
 
     InventoryOpenPending[playerid] = true;
@@ -1536,7 +1536,7 @@ public: sendUseItem(playerid, type, itemid, td)
 				if PI[playerid][pNFTItem][i] == td *then
 				{
 					if PI[playerid][pNFTTime][i] *then
-						return SCMF(playerid, COLOR_RED, "[Ошибка] {FFFFFF}Время после прошлого использования ещё не прошло! Осталось %s", Convert(PI[playerid][pNFTTime][i]));
+						return SCMF(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г‚Г°ГҐГ¬Гї ГЇГ®Г±Г«ГҐ ГЇГ°Г®ГёГ«Г®ГЈГ® ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГї ГҐГ№Вё Г­ГҐ ГЇГ°Г®ГёГ«Г®! ГЋГ±ГІГ Г«Г®Г±Гј %s", Convert(PI[playerid][pNFTTime][i]));
 
 					else PI[playerid][pNFTTime][i] = 3600;
 				}
@@ -1547,7 +1547,7 @@ public: sendUseItem(playerid, type, itemid, td)
             SetPVarInt(playerid,"GetNft",1);
             
 			RandomNFTPrize(playerid, itemid);
-			sendAlert(playerid, 0, "Контейнер", "Вы открыли NFT контейнер!", 3500);
+			sendAlert(playerid, 0, "ГЉГ®Г­ГІГҐГ©Г­ГҐГ°", "Г‚Г» Г®ГІГЄГ°Г»Г«ГЁ NFT ГЄГ®Г­ГІГҐГ©Г­ГҐГ°!", 3500);
 		}
 	}
 	return true;
@@ -1594,19 +1594,19 @@ public: @UseItem(playerid, td, slot_id)
         if((itemid >= 1030 && itemid <= 1071)
             or (itemid >= 7747 && itemid <= 7751)
             or IsALimitedKangaroo(itemid)
-            or TextFind(ItemsInfo[itemid][itemName], "Виз. тюнинг")
-            or TextFind(ItemsInfo[itemid][itemName], "Капот для ")
-            or TextFind(ItemsInfo[itemid][itemName], "Спойлер для ")
-            or TextFind(ItemsInfo[itemid][itemName], "Выхлоп для ")
+            or TextFind(ItemsInfo[itemid][itemName], "Г‚ГЁГ§. ГІГѕГ­ГЁГ­ГЈ")
+            or TextFind(ItemsInfo[itemid][itemName], "ГЉГ ГЇГ®ГІ Г¤Г«Гї ")
+            or TextFind(ItemsInfo[itemid][itemName], "Г‘ГЇГ®Г©Г«ГҐГ° Г¤Г«Гї ")
+            or TextFind(ItemsInfo[itemid][itemName], "Г‚Г»ГµГ«Г®ГЇ Г¤Г«Гї ")
             or itemid == 6518
             or itemid == 4125)
             return PutVehAcc(playerid, GetPlayerVehicleID(playerid), PickInventSlot[playerid]);
     }
     else if(!ItemsInfo[itemid][itemUseable]
-        && !TextFind(ItemsInfo[itemid][itemName], "Модифицированный прицел")
-        && !TextFind(ItemsInfo[itemid][itemName], "Увеличенный магазин")
-        && !TextFind(ItemsInfo[itemid][itemName], "Нашивка"))
-        return SCM(playerid, COLOR_RED, "[Ошибка]{ffffff} Данный предмет нельзя использовать!");
+        && !TextFind(ItemsInfo[itemid][itemName], "ГЊГ®Г¤ГЁГґГЁГ¶ГЁГ°Г®ГўГ Г­Г­Г»Г© ГЇГ°ГЁГ¶ГҐГ«")
+        && !TextFind(ItemsInfo[itemid][itemName], "Г“ГўГҐГ«ГЁГ·ГҐГ­Г­Г»Г© Г¬Г ГЈГ Г§ГЁГ­")
+        && !TextFind(ItemsInfo[itemid][itemName], "ГЌГ ГёГЁГўГЄГ "))
+        return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ]{ffffff} Г„Г Г­Г­Г»Г© ГЇГ°ГҐГ¤Г¬ГҐГІ Г­ГҐГ«ГјГ§Гї ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ ГІГј!");
 
     switch(itemid)
     {
@@ -1615,7 +1615,7 @@ public: @UseItem(playerid, td, slot_id)
             static const shadow_factions[] = {11, 12, 13, 14, 15, 25};
             new faction_id, shadow_level, faction_name[32], message[256];
             if(GetInvSet(playerid) >= PI[playerid][pInvCell] && Inventory[playerid][1][slot] > 1)
-                return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}инв фулл заполнен");
+                return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЁГ­Гў ГґГіГ«Г« Г§Г ГЇГ®Г«Г­ГҐГ­");
 
             faction_id = shadow_factions[random(sizeof(shadow_factions))];
             shadow_level = 1 + random(SHADOW_MOON_MAX_LEVEL);
@@ -1623,7 +1623,7 @@ public: @UseItem(playerid, td, slot_id)
             AddItem(playerid, SHADOW_MOON_ITEM_ID, 1, 0, faction_id, shadow_level, 100);
 
             ShadowMoon_GetFactionName(faction_id, faction_name, sizeof(faction_name));
-            format(message, sizeof(message), "[Информация] {FFFFFF}Вы получили Shadow Moon! Фракция: {FDCF28}%s {FFFFFF}| Улучшение: {FDCF28}%d/9", faction_name, shadow_level);
+            format(message, sizeof(message), "[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}Г‚Г» ГЇГ®Г«ГіГ·ГЁГ«ГЁ Shadow Moon! Г”Г°Г ГЄГ¶ГЁГї: {FDCF28}%s {FFFFFF}| Г“Г«ГіГ·ГёГҐГ­ГЁГҐ: {FDCF28}%d/9", faction_name, shadow_level);
             SCM(playerid, COLOR_VALIK, message);
             return true;
         }
@@ -1655,7 +1655,7 @@ public: @UseItem(playerid, td, slot_id)
                 else
                     format(prize_amount, sizeof(prize_amount), "%d-%d", PrizeInfo_Data[i][data_Amount][0], PrizeInfo_Data[i][data_Amount][1]);
 
-                format(global_str, sizeof(global_str), "window.executeEvent('event.crate.roulette.addPrizes', `[ {\"name\":\"%s\",\"data\":\"%s шт\",\"sysName\":\"crate\",\"rarity\":%i,\"url\":\"%i.png\",\"description\":\"%s\"}]`);", PrizeInfo_Data[i][data_Named], prize_amount, PrizeInfo_Data[i][data_Rarity], PrizeInfo_Data[i][data_Give] == -1 ? 50049 : PrizeInfo_Data[i][data_Give], PrizeInfo_Data[i][data_Named]);
+                format(global_str, sizeof(global_str), "window.executeEvent('event.crate.roulette.addPrizes', `[ {\"name\":\"%s\",\"data\":\"%s ГёГІ\",\"sysName\":\"crate\",\"rarity\":%i,\"url\":\"%i.png\",\"description\":\"%s\"}]`);", PrizeInfo_Data[i][data_Named], prize_amount, PrizeInfo_Data[i][data_Rarity], PrizeInfo_Data[i][data_Give] == -1 ? 50049 : PrizeInfo_Data[i][data_Give], PrizeInfo_Data[i][data_Named]);
                 executeEvent(playerid, 0, global_str);
             }
 
@@ -1679,7 +1679,7 @@ public: @UseItem(playerid, td, slot_id)
         {
             SetFullness(playerid, 100);
             ApplyAnimationEx(playerid, "FOOD", "EAT_Burger", 4.1, 0, 0, 0, 0, 0, 1);
-            SCM(playerid, COLOR_VALIK, "[Информация] {FFFFFF}Вы немного перекусили. Посмотреть состояние голода можно {FFFFFF}/satiety");
+            SCM(playerid, COLOR_VALIK, "[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}Г‚Г» Г­ГҐГ¬Г­Г®ГЈГ® ГЇГҐГ°ГҐГЄГіГ±ГЁГ«ГЁ. ГЏГ®Г±Г¬Г®ГІГ°ГҐГІГј Г±Г®Г±ГІГ®ГїГ­ГЁГҐ ГЈГ®Г«Г®Г¤Г  Г¬Г®Г¦Г­Г® {FFFFFF}/satiety");
             return DeleteItem(playerid, itemid);
         }
 
@@ -1689,13 +1689,13 @@ public: @UseItem(playerid, td, slot_id)
         {
             new car, Float:X, Float:Y, Float:Z, Float:A;
             if(GetPlayerState(playerid) != 2)
-                return SCM(playerid, COLOR_RED, "[Ошибка]{FFFFFF} Вы должны быть на водительском месте.");
+                return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ]{FFFFFF} Г‚Г» Г¤Г®Г«Г¦Г­Г» ГЎГ»ГІГј Г­Г  ГўГ®Г¤ГЁГІГҐГ«ГјГ±ГЄГ®Г¬ Г¬ГҐГ±ГІГҐ.");
             car = GetPlayerVehicleID(playerid);
             GetVehiclePos(car, X, Y, Z);
             GetVehicleZAngle(car, A);
             SetVehiclePos(car, X, Y, Z + 1.0);
             SetVehicleZAngle(car, A);
-            SCM(playerid, COLOR_VALIK, "Вы использовали домкрат.");
+            SCM(playerid, COLOR_VALIK, "Г‚Г» ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ Г«ГЁ Г¤Г®Г¬ГЄГ°Г ГІ.");
             return DeleteItem(playerid, 133);
         }
 
@@ -1718,28 +1718,28 @@ public: @UseItem(playerid, td, slot_id)
         case 168: callcmd::break(playerid, "");
         case 170: callcmd::killme(playerid, "");
         case 165: callcmd::smoke(playerid, "");
-        case 167: return SPD(playerid, 2392, 1, "", "{FFFFFF}Введите ID {FBAD2F}игрока{FFFFFF}, у которого хотите узнать номер.", "Принять", "Отмена");
-        case 172: return SPD(playerid, 2393, 1, "Введите цвет", "{FFFFFF}Введите цвет 1 и цвет 2 через запятую\n{9ACD32}- Пример: {0AD6FF}132,132", "Далее", "Отмена");
+        case 167: return SPD(playerid, 2392, 1, "", "{FFFFFF}Г‚ГўГҐГ¤ГЁГІГҐ ID {FBAD2F}ГЁГЈГ°Г®ГЄГ {FFFFFF}, Гі ГЄГ®ГІГ®Г°Г®ГЈГ® ГµГ®ГІГЁГІГҐ ГіГ§Г­Г ГІГј Г­Г®Г¬ГҐГ°.", "ГЏГ°ГЁГ­ГїГІГј", "ГЋГІГ¬ГҐГ­Г ");
+        case 172: return SPD(playerid, 2393, 1, "Г‚ГўГҐГ¤ГЁГІГҐ Г¶ГўГҐГІ", "{FFFFFF}Г‚ГўГҐГ¤ГЁГІГҐ Г¶ГўГҐГІ 1 ГЁ Г¶ГўГҐГІ 2 Г·ГҐГ°ГҐГ§ Г§Г ГЇГїГІГіГѕ\n{9ACD32}- ГЏГ°ГЁГ¬ГҐГ°: {0AD6FF}132,132", "Г„Г Г«ГҐГҐ", "ГЋГІГ¬ГҐГ­Г ");
 
         case 26:
         {
             new roulette_one[] = {8, 9, 10}, id;
             if(!GetPlayerLauncher(playerid))
             {
-                format(global_str, sizeof(global_str), "{ff0000}К сожалению сундук сейчас открыть не получится.\n\n{ffffff}Для того чтобы открывать сундук с {FFF473}Рулетками{FFFFFF}, необходимо\nскачать и зайти в игру через {FFF473}ЛАУНЧЕР Rodina GAMES или Rodina-mobile{FFFFFF}!\nДля загрузки приложения перейдите на сайт: {5E6EFF}%s{ffffff}!\n\n\nОписание:\n{cccccc}Выдается при регистрации на сервере.\nНельзя продать, выкинуть, обменять.\nМожно открывать каждые 2 часа игры в онлайне. \nПри открытии вы можете получить золотую или серебряную\nили бронзовую рулетки, которые можно крутить прямо в игре.", Setting_Server[3]);
-                return SPD(playerid, 0, DIALOG_STYLE_MSGBOX, "", global_str, "Принять", "");
+                format(global_str, sizeof(global_str), "{ff0000}ГЉ Г±Г®Г¦Г Г«ГҐГ­ГЁГѕ Г±ГіГ­Г¤ГіГЄ Г±ГҐГ©Г·Г Г± Г®ГІГЄГ°Г»ГІГј Г­ГҐ ГЇГ®Г«ГіГ·ГЁГІГ±Гї.\n\n{ffffff}Г„Г«Гї ГІГ®ГЈГ® Г·ГІГ®ГЎГ» Г®ГІГЄГ°Г»ГўГ ГІГј Г±ГіГ­Г¤ГіГЄ Г± {FFF473}ГђГіГ«ГҐГІГЄГ Г¬ГЁ{FFFFFF}, Г­ГҐГ®ГЎГµГ®Г¤ГЁГ¬Г®\nГ±ГЄГ Г·Г ГІГј ГЁ Г§Г Г©ГІГЁ Гў ГЁГЈГ°Гі Г·ГҐГ°ГҐГ§ {FFF473}Г‹ГЂГ“ГЌГ—Г…Гђ Rodina GAMES ГЁГ«ГЁ Rodina-mobile{FFFFFF}!\nГ„Г«Гї Г§Г ГЈГ°ГіГ§ГЄГЁ ГЇГ°ГЁГ«Г®Г¦ГҐГ­ГЁГї ГЇГҐГ°ГҐГ©Г¤ГЁГІГҐ Г­Г  Г±Г Г©ГІ: {5E6EFF}%s{ffffff}!\n\n\nГЋГЇГЁГ±Г Г­ГЁГҐ:\n{cccccc}Г‚Г»Г¤Г ГҐГІГ±Гї ГЇГ°ГЁ Г°ГҐГЈГЁГ±ГІГ°Г Г¶ГЁГЁ Г­Г  Г±ГҐГ°ГўГҐГ°ГҐ.\nГЌГҐГ«ГјГ§Гї ГЇГ°Г®Г¤Г ГІГј, ГўГ»ГЄГЁГ­ГіГІГј, Г®ГЎГ¬ГҐГ­ГїГІГј.\nГЊГ®Г¦Г­Г® Г®ГІГЄГ°Г»ГўГ ГІГј ГЄГ Г¦Г¤Г»ГҐ 2 Г·Г Г±Г  ГЁГЈГ°Г» Гў Г®Г­Г«Г Г©Г­ГҐ. \nГЏГ°ГЁ Г®ГІГЄГ°Г»ГІГЁГЁ ГўГ» Г¬Г®Г¦ГҐГІГҐ ГЇГ®Г«ГіГ·ГЁГІГј Г§Г®Г«Г®ГІГіГѕ ГЁГ«ГЁ Г±ГҐГ°ГҐГЎГ°ГїГ­ГіГѕ\nГЁГ«ГЁ ГЎГ°Г®Г­Г§Г®ГўГіГѕ Г°ГіГ«ГҐГІГЄГЁ, ГЄГ®ГІГ®Г°Г»ГҐ Г¬Г®Г¦Г­Г® ГЄГ°ГіГІГЁГІГј ГЇГ°ГїГ¬Г® Гў ГЁГЈГ°ГҐ.", Setting_Server[3]);
+                return SPD(playerid, 0, DIALOG_STYLE_MSGBOX, "", global_str, "ГЏГ°ГЁГ­ГїГІГј", "");
             }
 
             if(Inventory[playerid][6][slot])
-                return SCM(playerid, COLOR_OLDRED, "[Ошибка] {FFFFFF}Время после прошлого использования ещё не прошло!");
+                return SCM(playerid, COLOR_OLDRED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г‚Г°ГҐГ¬Гї ГЇГ®Г±Г«ГҐ ГЇГ°Г®ГёГ«Г®ГЈГ® ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГї ГҐГ№Вё Г­ГҐ ГЇГ°Г®ГёГ«Г®!");
             if(GetInvSet(playerid) >= PI[playerid][pInvCell])
-                return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}У вас не хватает места в инвентаре!");
+                return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г“ ГўГ Г± Г­ГҐ ГµГўГ ГІГ ГҐГІ Г¬ГҐГ±ГІГ  Гў ГЁГ­ГўГҐГ­ГІГ Г°ГҐ!");
             if(PI[playerid][pLevel] <= 2)
-                return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}Открывать этот сундук можно только с 3 уровня!");
+                return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЋГІГЄГ°Г»ГўГ ГІГј ГЅГІГ®ГІ Г±ГіГ­Г¤ГіГЄ Г¬Г®Г¦Г­Г® ГІГ®Г«ГјГЄГ® Г± 3 ГіГ°Г®ГўГ­Гї!");
 
             SetInventoryTimer(playerid, slot, 7200);
             id = roulette_one[random(sizeof(roulette_one))];
-            format(global_str, sizeof(global_str), "[Информация] {ffffff}Вы использовали сундук с рулетками и получили %s рулетку!", id == 8 ? "бронзовую" : id == 9 ? "серебряную" : "золотую");
+            format(global_str, sizeof(global_str), "[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {ffffff}Г‚Г» ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ Г«ГЁ Г±ГіГ­Г¤ГіГЄ Г± Г°ГіГ«ГҐГІГЄГ Г¬ГЁ ГЁ ГЇГ®Г«ГіГ·ГЁГ«ГЁ %s Г°ГіГ«ГҐГІГЄГі!", id == 8 ? "ГЎГ°Г®Г­Г§Г®ГўГіГѕ" : id == 9 ? "Г±ГҐГ°ГҐГЎГ°ГїГ­ГіГѕ" : "Г§Г®Г«Г®ГІГіГѕ");
             SCM(playerid, COLOR_VALIK, global_str);
             AddItem(playerid, id);
             SaveInventory(playerid);
@@ -1753,7 +1753,7 @@ public: @UseItem(playerid, td, slot_id)
 
         case 1024, 233, 688, 689, 691, 681, 4188, 682, 683, 684, 685, 686:
         {
-            SPD(playerid, 12219, DIALOG_STYLE_INPUT, "", "{FFFFFF}Введите количество, которое хотите использовать", "Принять", "Отмена");
+            SPD(playerid, 12219, DIALOG_STYLE_INPUT, "", "{FFFFFF}Г‚ГўГҐГ¤ГЁГІГҐ ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ®, ГЄГ®ГІГ®Г°Г®ГҐ ГµГ®ГІГЁГІГҐ ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ ГІГј", "ГЏГ°ГЁГ­ГїГІГј", "ГЋГІГ¬ГҐГ­Г ");
             return false;
         }
 
@@ -1776,7 +1776,7 @@ public: @UseItem(playerid, td, slot_id)
         {
             new hId = HouseEntered[playerid], type = -1;
             if(hId == -1 or !GetString(PlayerName[playerid], HouseInfo[hId][hOwner]))
-                return SCM(playerid, COLOR_RED, "[Ошибка]{FFFFFF} Вы должны находиться в собственном подвале для улучшения!");
+                return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ]{FFFFFF} Г‚Г» Г¤Г®Г«Г¦Г­Г» Г­Г ГµГ®Г¤ГЁГІГјГ±Гї Гў Г±Г®ГЎГ±ГІГўГҐГ­Г­Г®Г¬ ГЇГ®Г¤ГўГ Г«ГҐ Г¤Г«Гї ГіГ«ГіГ·ГёГҐГ­ГЁГї!");
 
             for(new i; i < sizeof(MiningBTCPos); i++)
             {
@@ -1790,20 +1790,20 @@ public: @UseItem(playerid, td, slot_id)
             if(type == -1)
             {
                 if(!IsPlayerInRangeOfPoint(playerid, 2.0, 941.4161, -850.7689, 1701.0137))
-                    return SCM(playerid, COLOR_RED, "[Ошибка]{FFFFFF} Вы должны находиться у стола улучшения/стойки для установки видеокарт в подвале с вентиляцией!");
+                    return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ]{FFFFFF} Г‚Г» Г¤Г®Г«Г¦Г­Г» Г­Г ГµГ®Г¤ГЁГІГјГ±Гї Гі Г±ГІГ®Г«Г  ГіГ«ГіГ·ГёГҐГ­ГЁГї/Г±ГІГ®Г©ГЄГЁ Г¤Г«Гї ГіГ±ГІГ Г­Г®ГўГЄГЁ ГўГЁГ¤ГҐГ®ГЄГ Г°ГІ Гў ГЇГ®Г¤ГўГ Г«ГҐ Г± ГўГҐГ­ГІГЁГ«ГїГ¶ГЁГҐГ©!");
 
-                format(global_str, sizeof(global_str), "{FFFF00}Сейчас уровень производительности видеокарты: %d из 10.\n{FFFF00}За один час работы майнит: %f AZ-RUB.\n\n{FFFFFF}Чем больше уровень производительности, тем больше криптовалюты может намайнить видеокарта.\nЧтобы её улучшить до следующего уровня, необходима смазка для видеокарты,\nеё можно скрафтить в подвале дома или купить на центральном рынке.\n\n{cccccc}Шанс вероятности улучшения видеокарты:\nНа 1-м уровне - 90%%\nНа 2-м уровне - 80%%\nНа 3-м уровне - 70%%\nНа 4-м уровне- 50%%\nНа 5-м уровне - 40%%\nНа 6-м уровне - 30%%\nНа 7-м уровне - 20%%\nНа 8-м уровне - 10%%\nНа 9-м уровне - 5%%\n\n{FFFFFF}Чтобы её улучшить до следующего уровня, необходима смазка для видеокарты,\nеё можно скрафтить в подвале дома или купить на центральном рынке.\n\nВы хотите улучшить выбранную видеокарту?", Inventory[playerid][3][PickInvent[playerid]], GetMiningBTC(Inventory[playerid][3][PickInvent[playerid]]));
-                return SPD(playerid, 25031, DIALOG_STYLE_MSGBOX, "Улучшение видеокарты", global_str, "Улучшить", "Закрыть");
+                format(global_str, sizeof(global_str), "{FFFF00}Г‘ГҐГ©Г·Г Г± ГіГ°Г®ГўГҐГ­Гј ГЇГ°Г®ГЁГ§ГўГ®Г¤ГЁГІГҐГ«ГјГ­Г®Г±ГІГЁ ГўГЁГ¤ГҐГ®ГЄГ Г°ГІГ»: %d ГЁГ§ 10.\n{FFFF00}Г‡Г  Г®Г¤ГЁГ­ Г·Г Г± Г°Г ГЎГ®ГІГ» Г¬Г Г©Г­ГЁГІ: %f AZ-RUB.\n\n{FFFFFF}Г—ГҐГ¬ ГЎГ®Г«ГјГёГҐ ГіГ°Г®ГўГҐГ­Гј ГЇГ°Г®ГЁГ§ГўГ®Г¤ГЁГІГҐГ«ГјГ­Г®Г±ГІГЁ, ГІГҐГ¬ ГЎГ®Г«ГјГёГҐ ГЄГ°ГЁГЇГІГ®ГўГ Г«ГѕГІГ» Г¬Г®Г¦ГҐГІ Г­Г Г¬Г Г©Г­ГЁГІГј ГўГЁГ¤ГҐГ®ГЄГ Г°ГІГ .\nГ—ГІГ®ГЎГ» ГҐВё ГіГ«ГіГ·ГёГЁГІГј Г¤Г® Г±Г«ГҐГ¤ГіГѕГ№ГҐГЈГ® ГіГ°Г®ГўГ­Гї, Г­ГҐГ®ГЎГµГ®Г¤ГЁГ¬Г  Г±Г¬Г Г§ГЄГ  Г¤Г«Гї ГўГЁГ¤ГҐГ®ГЄГ Г°ГІГ»,\nГҐВё Г¬Г®Г¦Г­Г® Г±ГЄГ°Г ГґГІГЁГІГј Гў ГЇГ®Г¤ГўГ Г«ГҐ Г¤Г®Г¬Г  ГЁГ«ГЁ ГЄГіГЇГЁГІГј Г­Г  Г¶ГҐГ­ГІГ°Г Г«ГјГ­Г®Г¬ Г°Г»Г­ГЄГҐ.\n\n{cccccc}ГГ Г­Г± ГўГҐГ°Г®ГїГІГ­Г®Г±ГІГЁ ГіГ«ГіГ·ГёГҐГ­ГЁГї ГўГЁГ¤ГҐГ®ГЄГ Г°ГІГ»:\nГЌГ  1-Г¬ ГіГ°Г®ГўГ­ГҐ - 90%%\nГЌГ  2-Г¬ ГіГ°Г®ГўГ­ГҐ - 80%%\nГЌГ  3-Г¬ ГіГ°Г®ГўГ­ГҐ - 70%%\nГЌГ  4-Г¬ ГіГ°Г®ГўГ­ГҐ- 50%%\nГЌГ  5-Г¬ ГіГ°Г®ГўГ­ГҐ - 40%%\nГЌГ  6-Г¬ ГіГ°Г®ГўГ­ГҐ - 30%%\nГЌГ  7-Г¬ ГіГ°Г®ГўГ­ГҐ - 20%%\nГЌГ  8-Г¬ ГіГ°Г®ГўГ­ГҐ - 10%%\nГЌГ  9-Г¬ ГіГ°Г®ГўГ­ГҐ - 5%%\n\n{FFFFFF}Г—ГІГ®ГЎГ» ГҐВё ГіГ«ГіГ·ГёГЁГІГј Г¤Г® Г±Г«ГҐГ¤ГіГѕГ№ГҐГЈГ® ГіГ°Г®ГўГ­Гї, Г­ГҐГ®ГЎГµГ®Г¤ГЁГ¬Г  Г±Г¬Г Г§ГЄГ  Г¤Г«Гї ГўГЁГ¤ГҐГ®ГЄГ Г°ГІГ»,\nГҐВё Г¬Г®Г¦Г­Г® Г±ГЄГ°Г ГґГІГЁГІГј Гў ГЇГ®Г¤ГўГ Г«ГҐ Г¤Г®Г¬Г  ГЁГ«ГЁ ГЄГіГЇГЁГІГј Г­Г  Г¶ГҐГ­ГІГ°Г Г«ГјГ­Г®Г¬ Г°Г»Г­ГЄГҐ.\n\nГ‚Г» ГµГ®ГІГЁГІГҐ ГіГ«ГіГ·ГёГЁГІГј ГўГ»ГЎГ°Г Г­Г­ГіГѕ ГўГЁГ¤ГҐГ®ГЄГ Г°ГІГі?", Inventory[playerid][3][PickInvent[playerid]], GetMiningBTC(Inventory[playerid][3][PickInvent[playerid]]));
+                return SPD(playerid, 25031, DIALOG_STYLE_MSGBOX, "Г“Г«ГіГ·ГёГҐГ­ГЁГҐ ГўГЁГ¤ГҐГ®ГЄГ Г°ГІГ»", global_str, "Г“Г«ГіГ·ГёГЁГІГј", "Г‡Г ГЄГ°Г»ГІГј");
             }
             else
             {
                 global_str = "";
                 for(new count = 0 + 4 * type; count < (0 + 4 * (type + 1)); count++)
                 {
-                    format(mysql_string, sizeof(mysql_string), !MiningBTC[hId][count][card_level] ? "{ffffff}Полка %d | Свободна\n" : "{cccccc}Полка %d | Занята\n", count - 4 * type + 1);
+                    format(mysql_string, sizeof(mysql_string), !MiningBTC[hId][count][card_level] ? "{ffffff}ГЏГ®Г«ГЄГ  %d | Г‘ГўГ®ГЎГ®Г¤Г­Г \n" : "{cccccc}ГЏГ®Г«ГЄГ  %d | Г‡Г Г­ГїГІГ \n", count - 4 * type + 1);
                     strcat(global_str, mysql_string);
                 }
-                return SPD(playerid, 25032, DIALOG_STYLE_LIST, "На какую полку установить видеокарту?", global_str, "Выбрать", "Закрыть");
+                return SPD(playerid, 25032, DIALOG_STYLE_LIST, "ГЌГ  ГЄГ ГЄГіГѕ ГЇГ®Г«ГЄГі ГіГ±ГІГ Г­Г®ГўГЁГІГј ГўГЁГ¤ГҐГ®ГЄГ Г°ГІГі?", global_str, "Г‚Г»ГЎГ°Г ГІГј", "Г‡Г ГЄГ°Г»ГІГј");
             }
         }
 
@@ -1811,14 +1811,14 @@ public: @UseItem(playerid, td, slot_id)
         {
             new is_forever = (Inventory[playerid][4][slot] == 1);
             if(PI[playerid][pAddVIP] == FOREVER)
-                return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}У вас уже есть вечный ADD VIP.");
+                return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г“ ГўГ Г± ГіГ¦ГҐ ГҐГ±ГІГј ГўГҐГ·Г­Г»Г© ADD VIP.");
             if(is_forever)
                 PI[playerid][pAddVIP] = FOREVER;
             else
                 PI[playerid][pAddVIP] += Global_Time + 3600 * 24 * 30;
             UpdatePlayerDataInt(playerid, "AddVIP", PI[playerid][pAddVIP]);
             DeleteItem(playerid, itemid);
-            format(global_str, sizeof(global_str), "Вы активировали сертификат дополнения VIP %s.", is_forever ? "навсегда" : "на 30 дней");
+            format(global_str, sizeof(global_str), "Г‚Г» Г ГЄГІГЁГўГЁГ°Г®ГўГ Г«ГЁ Г±ГҐГ°ГІГЁГґГЁГЄГ ГІ Г¤Г®ГЇГ®Г«Г­ГҐГ­ГЁГї VIP %s.", is_forever ? "Г­Г ГўГ±ГҐГЈГ¤Г " : "Г­Г  30 Г¤Г­ГҐГ©");
             SCM(playerid, 0x42B02CFF, global_str);
             return true;
         }
@@ -1831,7 +1831,7 @@ public: @UseItem(playerid, td, slot_id)
                     continue;
 
                 if(GetPlayerInterior(playerid) != 0 || GetPlayerVirtualWorld(playerid) != 0)
-                    return sendAlert(playerid, 2, "Ошибка", "Здесь нельзя создать транспорт!", 4000);
+                    return sendAlert(playerid, 2, "ГЋГёГЁГЎГЄГ ", "Г‡Г¤ГҐГ±Гј Г­ГҐГ«ГјГ§Гї Г±Г®Г§Г¤Г ГІГј ГІГ°Г Г­Г±ГЇГ®Г°ГІ!", 4000);
 
                 if(!_usePerson[playerid][1])
                 {
@@ -1867,19 +1867,19 @@ public: @UseItem(playerid, td, slot_id)
                     car_log_text[256];
 
                 if(!IsPlayerInAutoBazar(playerid))
-                    return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}Активировать сертификат можно только на автобазаре!");
+                    return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЂГЄГІГЁГўГЁГ°Г®ГўГ ГІГј Г±ГҐГ°ГІГЁГґГЁГЄГ ГІ Г¬Г®Г¦Г­Г® ГІГ®Г«ГјГЄГ® Г­Г  Г ГўГІГ®ГЎГ Г§Г Г°ГҐ!");
                 if(!IsValidPassport(playerid))
-                    return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}У вас нет паспорта, получить его можно в мэрии");
+                    return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г“ ГўГ Г± Г­ГҐГІ ГЇГ Г±ГЇГ®Г°ГІГ , ГЇГ®Г«ГіГ·ГЁГІГј ГҐГЈГ® Г¬Г®Г¦Г­Г® Гў Г¬ГЅГ°ГЁГЁ");
                 if(!IsValidNumberCars(playerid))
-                    return SCM(playerid, COLOR_GREY, "[Ошибка] {FFFFFF}Ваш уровень VIP недостаточно высок чтобы иметь столько авто!");
+                    return SCM(playerid, COLOR_GREY, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г‚Г Гё ГіГ°Г®ГўГҐГ­Гј VIP Г­ГҐГ¤Г®Г±ГІГ ГІГ®Г·Г­Г® ГўГ»Г±Г®ГЄ Г·ГІГ®ГЎГ» ГЁГ¬ГҐГІГј Г±ГІГ®Г«ГјГЄГ® Г ГўГІГ®!");
                 if(CountVehicles() > 1998)
-                    return SCM(playerid, -1, "Сейчас это сделать невозможно, на сервере слишком много машин!");
+                    return SCM(playerid, -1, "Г‘ГҐГ©Г·Г Г± ГЅГІГ® Г±Г¤ГҐГ«Г ГІГј Г­ГҐГўГ®Г§Г¬Г®Г¦Г­Г®, Г­Г  Г±ГҐГ°ГўГҐГ°ГҐ Г±Г«ГЁГёГЄГ®Г¬ Г¬Г­Г®ГЈГ® Г¬Г ГёГЁГ­!");
 
                 car_model = (itemid == 4581) ? vehicleModelInfo[random(sizeof(vehicleModelInfo))][vehicleModel] : ItemsInfo[IDS][itemModel];
                 car = AddOwnableCar(playerid, car_model, PN(playerid));
 
                 if(car == -1)
-                    return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}Не удалось создать транспорт!");
+                    return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}ГЌГҐ ГіГ¤Г Г«Г®Г±Гј Г±Г®Г§Г¤Г ГІГј ГІГ°Г Г­Г±ГЇГ®Г°ГІ!");
 
                 CarInfo[car][cKeyIN] = 1;
                 car_rarity = VehicleRarity_AssignRandomClass(car);
@@ -1889,35 +1889,35 @@ public: @UseItem(playerid, td, slot_id)
 
                 format(global_str, sizeof(global_str),
                     (TextFind(ItemsInfo[IDS][itemName], "(Launch)") && itemid != 4581)
-                        ? "\n\n{FFFFFF}Поздравляем с получением:{73B461} автомобиля %s в комплектации Launch.{FFFFFF}\n{FFFFFF}Приятной игры на %s"
-                        : "\n\n{FFFFFF}Поздравляем с получением: {98FF98}автомобиля %s.\n{FFFFFF}Приятной игры на %s",
+                        ? "\n\n{FFFFFF}ГЏГ®Г§Г¤Г°Г ГўГ«ГїГҐГ¬ Г± ГЇГ®Г«ГіГ·ГҐГ­ГЁГҐГ¬:{73B461} Г ГўГІГ®Г¬Г®ГЎГЁГ«Гї %s Гў ГЄГ®Г¬ГЇГ«ГҐГЄГІГ Г¶ГЁГЁ Launch.{FFFFFF}\n{FFFFFF}ГЏГ°ГЁГїГІГ­Г®Г© ГЁГЈГ°Г» Г­Г  %s"
+                        : "\n\n{FFFFFF}ГЏГ®Г§Г¤Г°Г ГўГ«ГїГҐГ¬ Г± ГЇГ®Г«ГіГ·ГҐГ­ГЁГҐГ¬: {98FF98}Г ГўГІГ®Г¬Г®ГЎГЁГ«Гї %s.\n{FFFFFF}ГЏГ°ГЁГїГІГ­Г®Г© ГЁГЈГ°Г» Г­Г  %s",
                     ItemsInfo[IDS][itemName],
                     Setting_Server[3]
                 );
-                SPD(playerid, 0, 0, "", global_str, "Спасибо", "");
+                SPD(playerid, 0, 0, "", global_str, "Г‘ГЇГ Г±ГЁГЎГ®", "");
 
                 if(itemid == 4581)
                 {
-                    format(global_str, sizeof(global_str), "%s испытал удачу при использовании 'Запечатанный сертификат на транспорт' и выиграл транспорт: %s", PN(playerid), GetVehicleName(car_model, true));
+                    format(global_str, sizeof(global_str), "%s ГЁГ±ГЇГ»ГІГ Г« ГіГ¤Г Г·Гі ГЇГ°ГЁ ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГЁ 'Г‡Г ГЇГҐГ·Г ГІГ Г­Г­Г»Г© Г±ГҐГ°ГІГЁГґГЁГЄГ ГІ Г­Г  ГІГ°Г Г­Г±ГЇГ®Г°ГІ' ГЁ ГўГ»ГЁГЈГ°Г Г« ГІГ°Г Г­Г±ГЇГ®Г°ГІ: %s", PN(playerid), GetVehicleName(car_model, true));
                     SendClientMessageToAll(COLOR_GREEN, global_str);
                 }
 
-                SCM(playerid, COLOR_VALIK, "[Подсказка]{ffffff} Транспорт создан, не забывайте о /park для парковки транспорта.");
+                SCM(playerid, COLOR_VALIK, "[ГЏГ®Г¤Г±ГЄГ Г§ГЄГ ]{ffffff} Г’Г°Г Г­Г±ГЇГ®Г°ГІ Г±Г®Г§Г¤Г Г­, Г­ГҐ Г§Г ГЎГ»ГўГ Г©ГІГҐ Г® /park Г¤Г«Гї ГЇГ Г°ГЄГ®ГўГЄГЁ ГІГ°Г Г­Г±ГЇГ®Г°ГІГ .");
 
                 if(itemid == 4581)
-                    format(car_log_text, sizeof(car_log_text), "запечатанный сертификат на авто");
+                    format(car_log_text, sizeof(car_log_text), "Г§Г ГЇГҐГ·Г ГІГ Г­Г­Г»Г© Г±ГҐГ°ГІГЁГґГЁГЄГ ГІ Г­Г  Г ГўГІГ®");
                 else
-                    format(car_log_text, sizeof(car_log_text), "сертификат на автомобиль <a href=../pages/carlog.php?id=%d>%s(%d)</a>", ItemsInfo[IDS][itemModel], ItemsInfo[IDS][itemName], ItemsInfo[IDS][itemModel]);
+                    format(car_log_text, sizeof(car_log_text), "Г±ГҐГ°ГІГЁГґГЁГЄГ ГІ Г­Г  Г ГўГІГ®Г¬Г®ГЎГЁГ«Гј <a href=../pages/carlog.php?id=%d>%s(%d)</a>", ItemsInfo[IDS][itemModel], ItemsInfo[IDS][itemName], ItemsInfo[IDS][itemModel]);
 
                 for(new i; i < 2; i++)
                 {
-                    format(global_str, sizeof(global_str), "<a href=..%s%s>%s</a> активировал %s", !i ? "/pages/user?name=" : "/player/search?query=", PN(playerid), PN(playerid), car_log_text);
+                    format(global_str, sizeof(global_str), "<a href=..%s%s>%s</a> Г ГЄГІГЁГўГЁГ°Г®ГўГ Г« %s", !i ? "/pages/user?name=" : "/player/search?query=", PN(playerid), PN(playerid), car_log_text);
                     aml(global_str, i, PlayerIp[playerid]);
                 }
 
                 VehicleRarity_ShowCertificate(playerid, car_model, car_rarity);
             }
-            else if(TextFind(ItemsInfo[itemid][itemName], "Объект") or itemid == 5821)
+            else if(TextFind(ItemsInfo[itemid][itemName], "ГЋГЎГєГҐГЄГІ") or itemid == 5821)
             {
                 return CreateEditBH_object(playerid, itemid, GetPlayerInterior(playerid) + GetPlayerVirtualWorld(playerid));
             }
@@ -1934,7 +1934,7 @@ public: @UseItem(playerid, td, slot_id)
                 if(ServerBoxOpen_count[array_id] == (200 + random(30)))
                 {
                     prizeid = BoxInfo_data[array_id][data_Items][random(BoxInfo_data[array_id][data_CountPrize])];
-                    format(global_str, sizeof(global_str), "%s испытал удачу при открытии '%s' и выиграл %s: %s", PN(playerid), ItemsInfo[itemid][itemName], IsAAks(prizeid) ? "аксессуар" : IsASkinInv(prizeid) ? "скин" : "автомобиль", ItemsInfo[prizeid][itemName]);
+                    format(global_str, sizeof(global_str), "%s ГЁГ±ГЇГ»ГІГ Г« ГіГ¤Г Г·Гі ГЇГ°ГЁ Г®ГІГЄГ°Г»ГІГЁГЁ '%s' ГЁ ГўГ»ГЁГЈГ°Г Г« %s: %s", PN(playerid), ItemsInfo[itemid][itemName], IsAAks(prizeid) ? "Г ГЄГ±ГҐГ±Г±ГіГ Г°" : IsASkinInv(prizeid) ? "Г±ГЄГЁГ­" : "Г ГўГІГ®Г¬Г®ГЎГЁГ«Гј", ItemsInfo[prizeid][itemName]);
                     SendClientMessageToAll(COLOR_GREEN, global_str);
                     ServerBoxOpen_count[array_id] = 0;
                     if(BoxInfo_data[array_id][data_Type] == 1)
@@ -1959,21 +1959,21 @@ public: @UseItem(playerid, td, slot_id)
 
                 if(prizeid == -1)
                 {
-                    GiveMoney(playerid, amount, "приз с бокса.");
-                    format(global_str, sizeof(global_str), "[Информация]{FFFFFF} Вам начислено %s руб", convert_money(amount, ","));
+                    GiveMoney(playerid, amount, "ГЇГ°ГЁГ§ Г± ГЎГ®ГЄГ±Г .");
+                    format(global_str, sizeof(global_str), "[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї]{FFFFFF} Г‚Г Г¬ Г­Г Г·ГЁГ±Г«ГҐГ­Г® %s Г°ГіГЎ", convert_money(amount, ","));
                     SCM(playerid, COLOR_VALIK, global_str);
                 }
                 else if(prizeid == -2)
                 {
                     PI[playerid][pExp] += amount;
                     CheckNextLevel(playerid);
-                    format(global_str, sizeof(global_str), "[Информация]{FFFFFF} Вам начислено %d очков опыта.", amount);
+                    format(global_str, sizeof(global_str), "[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї]{FFFFFF} Г‚Г Г¬ Г­Г Г·ГЁГ±Г«ГҐГ­Г® %d Г®Г·ГЄГ®Гў Г®ГЇГ»ГІГ .", amount);
                     SCM(playerid, COLOR_VALIK, global_str);
                 }
                 else if(prizeid > 0)
                 {
                     AddItem(playerid, prizeid, amount, 0, 0, 0, 0, 0);
-                    format(global_str, sizeof(global_str), "Вы использовали {cccccc}'%s'{FFD700}! Ваш приз: {cccccc}%s (количество: %d шт.)", ItemsInfo[itemid][itemName], ItemsInfo[prizeid][itemName], amount);
+                    format(global_str, sizeof(global_str), "Г‚Г» ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ Г«ГЁ {cccccc}'%s'{FFD700}! Г‚Г Гё ГЇГ°ГЁГ§: {cccccc}%s (ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ®: %d ГёГІ.)", ItemsInfo[itemid][itemName], ItemsInfo[prizeid][itemName], amount);
                     SCM(playerid, COLOR_GOLD, global_str);
                 }
 
@@ -2019,7 +2019,7 @@ stock ShadowMoon_GetFactionName(faction_id, output[], output_size)
         case 14: format(output, output_size, "AZTECAS");
         case 15: format(output, output_size, "RIFA");
         case 25: format(output, output_size, "WOLFS");
-        default: format(output, output_size, "Неизвестная");
+        default: format(output, output_size, "ГЌГҐГЁГ§ГўГҐГ±ГІГ­Г Гї");
     }
     return 1;
 }
@@ -2039,7 +2039,7 @@ stock getItemInfoArend(playerid, slot)
 	SetPVarInt(playerid, "ID_SLOT", slot);
 
 	new item_story = GetItemStory(item);
-	static const itemHeadline[][] = {"{ffffff}Предмет", "{FDCF28}Легендарный аксессуар", "{ffffff}Легендарный аксессуар", "{ffffff}Аксессуар", "{FFD700}Легендарный аксессуар"};
+	static const itemHeadline[][] = {"{ffffff}ГЏГ°ГҐГ¤Г¬ГҐГІ", "{FDCF28}Г‹ГҐГЈГҐГ­Г¤Г Г°Г­Г»Г© Г ГЄГ±ГҐГ±Г±ГіГ Г°", "{ffffff}Г‹ГҐГЈГҐГ­Г¤Г Г°Г­Г»Г© Г ГЄГ±ГҐГ±Г±ГіГ Г°", "{ffffff}ГЂГЄГ±ГҐГ±Г±ГіГ Г°", "{FFD700}Г‹ГҐГЈГҐГ­Г¤Г Г°Г­Г»Г© Г ГЄГ±ГҐГ±Г±ГіГ Г°"};
 
 	if(ItemStory[item_story][itemStory_headLineId] != INVALID_DATA_ID) f(mysql_string, 32, "%s: ", itemHeadline[ItemStory[item_story][itemStory_headLineId]]);
 	else mysql_string = "";
@@ -2055,7 +2055,7 @@ stock getItemInfoArend(playerid, slot)
 		);
 		
 		f(global_str, sizeof(global_str),
-			"{FDCF28}Shadow Moon\n{FFFFFF}Фракция: {FDCF28}%s",
+			"{FDCF28}Shadow Moon\n{FFFFFF}Г”Г°Г ГЄГ¶ГЁГї: {FDCF28}%s",
 			faction_name
 		);
 	}
@@ -2075,13 +2075,13 @@ stock getItemInfoArend(playerid, slot)
 		AddAccessoryUpgradeData(playerid, -1, -1, slot, 1, global_str);
 	}
 
-	strcat(global_str, (str_f("\n\n{FFFFFF}На момент последнего рестарта предметов на сервере: {3CE564}%d%s", ItemsInfo[item][itemServerCount] >= 10000 ? 10000 : ItemsInfo[item][itemServerCount], ItemsInfo[item][itemServerCount] >= 10000 ? "+" : "")));
-	f(global_str, sizeof(global_str), "%s{FFD700}%s{FFFFFF}\n\nЦена аренды: {00FFFF}%d BTC за 1 час\n{FFFFFF}Можно арендовать от {00FFFF}%d {FFFFFF}до {00FFFF}%d {FFFFFF}часов.\n\n%s", global_str, !Kiosk[ID][kRazbor][slot] ? "":(str_f("\n* У данного аксессуара применены характеристики предмета %s", ItemsInfo[Kiosk[ID][kRazbor][slot]][itemName])), Kiosk[ID][kItemSell][slot], Kiosk[ID][kTimes][slot], Kiosk[ID][kTimesLast][slot], GetString(BizData[Kiosk[ID][KBizID]][bOwner], PN(playerid)) ? "Вы действительно хотите забрать данный аксессуар из киоска?":"Укажите количество часов, на которое хотите арендовать аксессуар.");
+	strcat(global_str, (str_f("\n\n{FFFFFF}ГЌГ  Г¬Г®Г¬ГҐГ­ГІ ГЇГ®Г±Г«ГҐГ¤Г­ГҐГЈГ® Г°ГҐГ±ГІГ Г°ГІГ  ГЇГ°ГҐГ¤Г¬ГҐГІГ®Гў Г­Г  Г±ГҐГ°ГўГҐГ°ГҐ: {3CE564}%d%s", ItemsInfo[item][itemServerCount] >= 10000 ? 10000 : ItemsInfo[item][itemServerCount], ItemsInfo[item][itemServerCount] >= 10000 ? "+" : "")));
+	f(global_str, sizeof(global_str), "%s{FFD700}%s{FFFFFF}\n\nГ–ГҐГ­Г  Г Г°ГҐГ­Г¤Г»: {00FFFF}%d BTC Г§Г  1 Г·Г Г±\n{FFFFFF}ГЊГ®Г¦Г­Г® Г Г°ГҐГ­Г¤Г®ГўГ ГІГј Г®ГІ {00FFFF}%d {FFFFFF}Г¤Г® {00FFFF}%d {FFFFFF}Г·Г Г±Г®Гў.\n\n%s", global_str, !Kiosk[ID][kRazbor][slot] ? "":(str_f("\n* Г“ Г¤Г Г­Г­Г®ГЈГ® Г ГЄГ±ГҐГ±Г±ГіГ Г°Г  ГЇГ°ГЁГ¬ГҐГ­ГҐГ­Г» ГµГ Г°Г ГЄГІГҐГ°ГЁГ±ГІГЁГЄГЁ ГЇГ°ГҐГ¤Г¬ГҐГІГ  %s", ItemsInfo[Kiosk[ID][kRazbor][slot]][itemName])), Kiosk[ID][kItemSell][slot], Kiosk[ID][kTimes][slot], Kiosk[ID][kTimesLast][slot], GetString(BizData[Kiosk[ID][KBizID]][bOwner], PN(playerid)) ? "Г‚Г» Г¤ГҐГ©Г±ГІГўГЁГІГҐГ«ГјГ­Г® ГµГ®ГІГЁГІГҐ Г§Г ГЎГ°Г ГІГј Г¤Г Г­Г­Г»Г© Г ГЄГ±ГҐГ±Г±ГіГ Г° ГЁГ§ ГЄГЁГ®Г±ГЄГ ?":"Г“ГЄГ Г¦ГЁГІГҐ ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ® Г·Г Г±Г®Гў, Г­Г  ГЄГ®ГІГ®Г°Г®ГҐ ГµГ®ГІГЁГІГҐ Г Г°ГҐГ­Г¤Г®ГўГ ГІГј Г ГЄГ±ГҐГ±Г±ГіГ Г°.");
 
 	PlayerPlaySound(playerid, 6801, 0.0, 0.0, 0.0);
 
-	if(GetString(BizData[Kiosk[ID][KBizID]][bOwner], PN(playerid))) return SPD(playerid, 24637, 0, "Информация о предмете", global_str, "Далее", "Отмена");
-	else return SPD(playerid, 24637, DIALOG_STYLE_INPUT, "Информация о предмете", global_str, "Далее", "Отмена");
+	if(GetString(BizData[Kiosk[ID][KBizID]][bOwner], PN(playerid))) return SPD(playerid, 24637, 0, "Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї Г® ГЇГ°ГҐГ¤Г¬ГҐГІГҐ", global_str, "Г„Г Г«ГҐГҐ", "ГЋГІГ¬ГҐГ­Г ");
+	else return SPD(playerid, 24637, DIALOG_STYLE_INPUT, "Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї Г® ГЇГ°ГҐГ¤Г¬ГҐГІГҐ", global_str, "Г„Г Г«ГҐГҐ", "ГЋГІГ¬ГҐГ­Г ");
 }
 
 stock GetColorItemProc(level)
@@ -2103,16 +2103,16 @@ stock GetItemColorName(itemid)
 	static c_name[30];
 	switch ItemsInfo[itemid][itemColor] do
 	{
-	    case 0xFFCC2426: c_name = "{CC2426}Красный";
-	    case 0xFFCC7824: c_name = "{CC7824}Темно-Оранжевый";
-	    case 0xFFE6BC1E: c_name = "{E6BC1E}Оранжевый";
-	    case 0xFFD5D73C: c_name = "{D5D73C}Желтый";
-	    case 0xFF3CD740: c_name = "{3CD740}Зелёный";
-	    case 0xFF3CD7D7: c_name = "{3CD7D7}Голубой";
-	    case 0xFF3C3ED7: c_name = "{3C3ED7}Синий";
-	    case 0xFFD73CD4: c_name = "{D73CD4}Фиолетовый";
-	    case 0xFFD73C7E: c_name = "{D73C7E}Малиновый";
-		default: c_name = "Отсутствует";
+	    case 0xFFCC2426: c_name = "{CC2426}ГЉГ°Г Г±Г­Г»Г©";
+	    case 0xFFCC7824: c_name = "{CC7824}Г’ГҐГ¬Г­Г®-ГЋГ°Г Г­Г¦ГҐГўГ»Г©";
+	    case 0xFFE6BC1E: c_name = "{E6BC1E}ГЋГ°Г Г­Г¦ГҐГўГ»Г©";
+	    case 0xFFD5D73C: c_name = "{D5D73C}Г†ГҐГ«ГІГ»Г©";
+	    case 0xFF3CD740: c_name = "{3CD740}Г‡ГҐГ«ВёГ­Г»Г©";
+	    case 0xFF3CD7D7: c_name = "{3CD7D7}ГѓГ®Г«ГіГЎГ®Г©";
+	    case 0xFF3C3ED7: c_name = "{3C3ED7}Г‘ГЁГ­ГЁГ©";
+	    case 0xFFD73CD4: c_name = "{D73CD4}Г”ГЁГ®Г«ГҐГІГ®ГўГ»Г©";
+	    case 0xFFD73C7E: c_name = "{D73C7E}ГЊГ Г«ГЁГ­Г®ГўГ»Г©";
+		default: c_name = "ГЋГІГ±ГіГІГ±ГІГўГіГҐГІ";
 	}
 	return c_name;
 }
@@ -2174,11 +2174,11 @@ stock GetItemInfo(playerid, cell_type, slot, bool:other = false, id = -1)
 
     static const itemHeadline[][] =
     {
-        "{ffffff}Предмет",
-        "{FDCF28}Легендарный аксессуар",
-        "{ffffff}Легендарный аксессуар",
-        "{ffffff}Аксессуар",
-        "{FFD700}Легендарный аксессуар"
+        "{ffffff}ГЏГ°ГҐГ¤Г¬ГҐГІ",
+        "{FDCF28}Г‹ГҐГЈГҐГ­Г¤Г Г°Г­Г»Г© Г ГЄГ±ГҐГ±Г±ГіГ Г°",
+        "{ffffff}Г‹ГҐГЈГҐГ­Г¤Г Г°Г­Г»Г© Г ГЄГ±ГҐГ±Г±ГіГ Г°",
+        "{ffffff}ГЂГЄГ±ГҐГ±Г±ГіГ Г°",
+        "{FFD700}Г‹ГҐГЈГҐГ­Г¤Г Г°Г­Г»Г© Г ГЄГ±ГҐГ±Г±ГіГ Г°"
     };
 
     if(ItemStory[item_story][itemStory_headLineId] != INVALID_DATA_ID)
@@ -2206,7 +2206,7 @@ stock GetItemInfo(playerid, cell_type, slot, bool:other = false, id = -1)
             numberSlot = CentralMarketItems[id][pTemp[playerid][pCentralMarketSelectId]][0][slot];
         }
         if(numberOwner < 0 || numberOwner >= MAX_PLAYERS || numberSlot < 0 || numberSlot >= InventoryMaxSlot)
-            return SCM(playerid, COLOR_RED, "[Ошибка] Не удалось получить данные номерного знака.");
+            return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] ГЌГҐ ГіГ¤Г Г«Г®Г±Гј ГЇГ®Г«ГіГ·ГЁГІГј Г¤Г Г­Г­Г»ГҐ Г­Г®Г¬ГҐГ°Г­Г®ГЈГ® Г§Г­Г ГЄГ .");
         if(numberCountry < 0 || numberCountry > 3) numberCountry = 1;
 
         format(mysql_string, sizeof(mysql_string), ItemStory[2][itemStory],
@@ -2216,7 +2216,7 @@ stock GetItemInfo(playerid, cell_type, slot, bool:other = false, id = -1)
 
         format(temp_info, sizeof(temp_info), "{%s}%s{%s}%s",
             IsASkinInv(item) ? "FDCF28" : "FFFFFF",
-            IsASkinInv(item) ? "Одежда: " : IsAAks(item) ? "Аксессуар: " : IsACarInv(item) ? "Сертификат " : "Предмет: ",
+            IsASkinInv(item) ? "ГЋГ¤ГҐГ¦Г¤Г : " : IsAAks(item) ? "ГЂГЄГ±ГҐГ±Г±ГіГ Г°: " : IsACarInv(item) ? "Г‘ГҐГ°ГІГЁГґГЁГЄГ ГІ " : "ГЏГ°ГҐГ¤Г¬ГҐГІ: ",
             color, ItemsInfo[item][itemName]);
         strcat(global_str, temp_info);
         format(temp_info, sizeof(temp_info), "\n%s\n", mysql_string);
@@ -2227,7 +2227,7 @@ stock GetItemInfo(playerid, cell_type, slot, bool:other = false, id = -1)
         get_str = "";
 
         strcat(get_str,
-            "\n{ffffff}При открытии этого ящика помимо основных предметов,\nможно получить {FDCF28}супер-редкие {ffffff}предметы, такие как:\n{cccccc}");
+            "\n{ffffff}ГЏГ°ГЁ Г®ГІГЄГ°Г»ГІГЁГЁ ГЅГІГ®ГЈГ® ГїГ№ГЁГЄГ  ГЇГ®Г¬ГЁГ¬Г® Г®Г±Г­Г®ГўГ­Г»Гµ ГЇГ°ГҐГ¤Г¬ГҐГІГ®Гў,\nГ¬Г®Г¦Г­Г® ГЇГ®Г«ГіГ·ГЁГІГј {FDCF28}Г±ГіГЇГҐГ°-Г°ГҐГ¤ГЄГЁГҐ {ffffff}ГЇГ°ГҐГ¤Г¬ГҐГІГ», ГІГ ГЄГЁГҐ ГЄГ ГЄ:\n{cccccc}");
 
         for(new i; i < sizeof(BoxInfo_data); i++)
         {
@@ -2247,7 +2247,7 @@ stock GetItemInfo(playerid, cell_type, slot, bool:other = false, id = -1)
         }
 
         strcat(get_str,
-            "\n\n{ffffff}Такой сундук можно приобрести в {FDCF28}донат-магазине,\n{ffffff}или у игроков на центральном рынке. Так же получить в магазине аксессуаров.\n{ffffff}Можно использовать, передавать и продавать.");
+            "\n\n{ffffff}Г’Г ГЄГ®Г© Г±ГіГ­Г¤ГіГЄ Г¬Г®Г¦Г­Г® ГЇГ°ГЁГ®ГЎГ°ГҐГ±ГІГЁ Гў {FDCF28}Г¤Г®Г­Г ГІ-Г¬Г ГЈГ Г§ГЁГ­ГҐ,\n{ffffff}ГЁГ«ГЁ Гі ГЁГЈГ°Г®ГЄГ®Гў Г­Г  Г¶ГҐГ­ГІГ°Г Г«ГјГ­Г®Г¬ Г°Г»Г­ГЄГҐ. Г’Г ГЄ Г¦ГҐ ГЇГ®Г«ГіГ·ГЁГІГј Гў Г¬Г ГЈГ Г§ГЁГ­ГҐ Г ГЄГ±ГҐГ±Г±ГіГ Г°Г®Гў.\n{ffffff}ГЊГ®Г¦Г­Г® ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ ГІГј, ГЇГҐГ°ГҐГ¤Г ГўГ ГІГј ГЁ ГЇГ°Г®Г¤Г ГўГ ГІГј.");
 
         format(global_str, sizeof(global_str), "%s{FF332C}%s%s\n%s",
             mysql_string,
@@ -2260,7 +2260,7 @@ stock GetItemInfo(playerid, cell_type, slot, bool:other = false, id = -1)
         ShadowMoon_GetFactionName(stripe, faction_name, sizeof(faction_name));
 
         format(global_str, sizeof(global_str),
-            "{FDCF28}Shadow Moon\n{FFFFFF}Фракция: {FDCF28}%s\n{FFFFFF}Уровень улучшения: {FDCF28}%d/9",
+            "{FDCF28}Shadow Moon\n{FFFFFF}Г”Г°Г ГЄГ¶ГЁГї: {FDCF28}%s\n{FFFFFF}Г“Г°Г®ГўГҐГ­Гј ГіГ«ГіГ·ГёГҐГ­ГЁГї: {FDCF28}%d/9",
             faction_name,
             enchant
         );
@@ -2268,7 +2268,7 @@ stock GetItemInfo(playerid, cell_type, slot, bool:other = false, id = -1)
     else if(item == VIRGIN_MOON_ITEM_ID)
     {
         format(global_str, sizeof(global_str),
-            "{FDCF28}VIRGIN Moon\n{FFFFFF}Используйте предмет, чтобы получить случайную вариацию Shadow Moon.\nУровень улучшения: от 1/9 до 9/9.\nВ одной ячейке может находиться до 200 шт.");
+            "{FDCF28}VIRGIN Moon\n{FFFFFF}Г€Г±ГЇГ®Г«ГјГ§ГіГ©ГІГҐ ГЇГ°ГҐГ¤Г¬ГҐГІ, Г·ГІГ®ГЎГ» ГЇГ®Г«ГіГ·ГЁГІГј Г±Г«ГіГ·Г Г©Г­ГіГѕ ГўГ Г°ГЁГ Г¶ГЁГѕ Shadow Moon.\nГ“Г°Г®ГўГҐГ­Гј ГіГ«ГіГ·ГёГҐГ­ГЁГї: Г®ГІ 1/9 Г¤Г® 9/9.\nГ‚ Г®Г¤Г­Г®Г© ГїГ·ГҐГ©ГЄГҐ Г¬Г®Г¦ГҐГІ Г­Г ГµГ®Г¤ГЁГІГјГ±Гї Г¤Г® 200 ГёГІ.");
     }
     else
     {
@@ -2280,38 +2280,38 @@ stock GetItemInfo(playerid, cell_type, slot, bool:other = false, id = -1)
     }
 
     format(temp_info, sizeof(temp_info),
-        "\n\n{FFFFFF}На момент последнего рестарта предметов на сервере: {3CE564}%d%s",
+        "\n\n{FFFFFF}ГЌГ  Г¬Г®Г¬ГҐГ­ГІ ГЇГ®Г±Г«ГҐГ¤Г­ГҐГЈГ® Г°ГҐГ±ГІГ Г°ГІГ  ГЇГ°ГҐГ¤Г¬ГҐГІГ®Гў Г­Г  Г±ГҐГ°ГўГҐГ°ГҐ: {3CE564}%d%s",
         ItemsInfo[item][itemServerCount] >= 10000 ? 10000 : ItemsInfo[item][itemServerCount],
         ItemsInfo[item][itemServerCount] >= 10000 ? "+" : ""
     );
     strcat(global_str, temp_info);
 
     format(temp_info, sizeof(temp_info),
-        "\n\n%s продать игрокам на центральном рынке (Телефон - GPS - Торговля - Центральный рынок)",
-        !ItemsInfo[item][itemTradeable] ? "{64DB55}Нельзя" : "{64DB55}Можно"
+        "\n\n%s ГЇГ°Г®Г¤Г ГІГј ГЁГЈГ°Г®ГЄГ Г¬ Г­Г  Г¶ГҐГ­ГІГ°Г Г«ГјГ­Г®Г¬ Г°Г»Г­ГЄГҐ (Г’ГҐГ«ГҐГґГ®Г­ - GPS - Г’Г®Г°ГЈГ®ГўГ«Гї - Г–ГҐГ­ГІГ°Г Г«ГјГ­Г»Г© Г°Г»Г­Г®ГЄ)",
+        !ItemsInfo[item][itemTradeable] ? "{64DB55}ГЌГҐГ«ГјГ§Гї" : "{64DB55}ГЊГ®Г¦Г­Г®"
     );
     strcat(global_str, temp_info);
 
     format(temp_info, sizeof(temp_info),
-        "\n%s выбросить в уличную мусорку (Телефон - GPS - Поиск - Ближайшая мусорка)",
-        !ItemsInfo[item][itemDroppable] ? "{64DB55}Нельзя" : "{64DB55}Можно"
+        "\n%s ГўГ»ГЎГ°Г®Г±ГЁГІГј Гў ГіГ«ГЁГ·Г­ГіГѕ Г¬ГіГ±Г®Г°ГЄГі (Г’ГҐГ«ГҐГґГ®Г­ - GPS - ГЏГ®ГЁГ±ГЄ - ГЃГ«ГЁГ¦Г Г©ГёГ Гї Г¬ГіГ±Г®Г°ГЄГ )",
+        !ItemsInfo[item][itemDroppable] ? "{64DB55}ГЌГҐГ«ГјГ§Гї" : "{64DB55}ГЊГ®Г¦Г­Г®"
     );
     strcat(global_str, temp_info);
 
     if(kioskopen{playerid})
     {
         strcat(global_str,
-            "\n\n{00FFFF}Если вы хотите добавить этот предмет в киоск\nдля сдачи в аренду, тогда нажмите кнопку 'Далее'");
+            "\n\n{00FFFF}Г…Г±Г«ГЁ ГўГ» ГµГ®ГІГЁГІГҐ Г¤Г®ГЎГ ГўГЁГІГј ГЅГІГ®ГІ ГЇГ°ГҐГ¤Г¬ГҐГІ Гў ГЄГЁГ®Г±ГЄ\nГ¤Г«Гї Г±Г¤Г Г·ГЁ Гў Г Г°ГҐГ­Г¤Гі, ГІГ®ГЈГ¤Г  Г­Г Г¦Г¬ГЁГІГҐ ГЄГ­Г®ГЇГЄГі 'Г„Г Г«ГҐГҐ'");
     }
 
     PlayerPlaySound(playerid, 6801, 0.0, 0.0, 0.0);
 
     if(kioskopen{playerid})
     {
-        return SPD(playerid, 24634, 0, "Информация о предмете", global_str, "Далее", "Отмена");
+        return SPD(playerid, 24634, 0, "Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї Г® ГЇГ°ГҐГ¤Г¬ГҐГІГҐ", global_str, "Г„Г Г«ГҐГҐ", "ГЋГІГ¬ГҐГ­Г ");
     }
 
-    return SPD(playerid, 0, 0, "Информация о предмете", global_str, "Выход", "");
+    return SPD(playerid, 0, 0, "Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї Г® ГЇГ°ГҐГ¤Г¬ГҐГІГҐ", global_str, "Г‚Г»ГµГ®Г¤", "");
 }
 stock AddAccessoryDefaultBuffData(playerid, id_1, cell_type, item_slot, type_invent, string[], len = sizeof(string))
 {      
@@ -2347,12 +2347,12 @@ stock AddAccessoryDefaultBuffData(playerid, id_1, cell_type, item_slot, type_inv
             {
                 f(string, len, "\
                     %s%s\n\
-                    {ffffff}— %s", string, !count[id] ? "\n\n{ff6666}Данный предмет имеет следующие характеристики по-умолчанию:" : "", (f(mysql_string, 128, accessoryBuff_name[0][i], buff), mysql_string)), count[id]++;
+                    {ffffff}В— %s", string, !count[id] ? "\n\n{ff6666}Г„Г Г­Г­Г»Г© ГЇГ°ГҐГ¤Г¬ГҐГІ ГЁГ¬ГҐГҐГІ Г±Г«ГҐГ¤ГіГѕГ№ГЁГҐ ГµГ Г°Г ГЄГІГҐГ°ГЁГ±ГІГЁГЄГЁ ГЇГ®-ГіГ¬Г®Г«Г·Г Г­ГЁГѕ:" : "", (f(mysql_string, 128, accessoryBuff_name[0][i], buff), mysql_string)), count[id]++;
             }
 
 			else f(string, len, "\
                 %s%s\n\
-                {ffff00}— Данный предмет дополнительно даёт %s.", string, count[id] == 0 ? "\n" : "", (f(mysql_string, 128, accessoryBuff_name[1][i], buff), mysql_string)), count[id]++;
+                {ffff00}В— Г„Г Г­Г­Г»Г© ГЇГ°ГҐГ¤Г¬ГҐГІ Г¤Г®ГЇГ®Г«Г­ГЁГІГҐГ«ГјГ­Г® Г¤Г ВёГІ %s.", string, count[id] == 0 ? "\n" : "", (f(mysql_string, 128, accessoryBuff_name[1][i], buff), mysql_string)), count[id]++;
 		}
 	}
 
@@ -2409,21 +2409,21 @@ stock AddAccessoryUpgradeData(playerid, id, cell_type, item_slot, type_invent, s
 
     if(!is_shadow_moon && IsASkinInv(item_id) && ItemsInfo[item_id][itemModel] < 312)
     {
-        f(string, len, "%s\n{BD8686}Этот скин может изнашиваться.", string);
+        f(string, len, "%s\n{BD8686}ГќГІГ®ГІ Г±ГЄГЁГ­ Г¬Г®Г¦ГҐГІ ГЁГ§Г­Г ГёГЁГўГ ГІГјГ±Гї.", string);
         return 1;
     }
 
-    f(string, len, "%s\n\n{FFFFFF}Характеристики:", string);
+    f(string, len, "%s\n\n{FFFFFF}Г•Г Г°Г ГЄГІГҐГ°ГЁГ±ГІГЁГЄГЁ:", string);
 
     f(string, len,
-        "%s\n - Улучшения: {FDCF28}%d/%d{FFFFFF}",
+        "%s\n - Г“Г«ГіГ·ГёГҐГ­ГЁГї: {FDCF28}%d/%d{FFFFFF}",
         string,
         enchant,
         is_shadow_moon ? SHADOW_MOON_MAX_LEVEL : (IsASkinInv(item_id) ? 12 : 13)
     );
 
     f(string, len,
-        "%s\n - Прочность: {%s}%d/100{FFFFFF}",
+        "%s\n - ГЏГ°Г®Г·Г­Г®Г±ГІГј: {%s}%d/100{FFFFFF}",
         string,
         mending < 20 ? "BD8686" : "8CBD86",
         mending
@@ -2441,7 +2441,7 @@ stock AddAccessoryUpgradeData(playerid, id, cell_type, item_slot, type_invent, s
             f(string, len, "%s%s%s{BD8686}[%d]{FFFFFF}",
                 string,
                 count % 2 ? " " : "\n",
-                !count ? " - Бонус от улучшения: " : "",
+                !count ? " - ГЃГ®Г­ГіГ± Г®ГІ ГіГ«ГіГ·ГёГҐГ­ГЁГї: " : "",
                 buff
             );
 
@@ -2453,7 +2453,7 @@ stock AddAccessoryUpgradeData(playerid, id, cell_type, item_slot, type_invent, s
             if(ItemsInfo[item_id][itemAccesotySlot] != 7)
             {
                 f(string, len,
-                    "%s\n\n{FFFFFF}* При улучшении увеличиваются характеристики аксессуара.",
+                    "%s\n\n{FFFFFF}* ГЏГ°ГЁ ГіГ«ГіГ·ГёГҐГ­ГЁГЁ ГіГўГҐГ«ГЁГ·ГЁГўГ ГѕГІГ±Гї ГµГ Г°Г ГЄГІГҐГ°ГЁГ±ГІГЁГЄГЁ Г ГЄГ±ГҐГ±Г±ГіГ Г°Г .",
                     string
                 );
             }
@@ -2461,19 +2461,19 @@ stock AddAccessoryUpgradeData(playerid, id, cell_type, item_slot, type_invent, s
             if(enchant == 13)
             {
                 strcat(string,
-                    "\n{cccccc}* При улучшении заточки на +13, даёт +9 к Макс. Брони и +4 к Макс. HP",
+                    "\n{cccccc}* ГЏГ°ГЁ ГіГ«ГіГ·ГёГҐГ­ГЁГЁ Г§Г ГІГ®Г·ГЄГЁ Г­Г  +13, Г¤Г ВёГІ +9 ГЄ ГЊГ ГЄГ±. ГЃГ°Г®Г­ГЁ ГЁ +4 ГЄ ГЊГ ГЄГ±. HP",
                     len
                 );
             }
         }
         else
         {
-            strcat(string, "\n\n{FFFFFF}* При улучшении увеличивает защиту", len);
-            strcat(string, "\n{FFFFFF}* При улучшении восстанавливает здоровье (если сытость больше 50%)", len);
-            strcat(string, "\n{FFFFFF}* При улучшении увеличивает урон", len);
-            strcat(string, "\n{FFFFFF}* При улучшении увеличивает шанс критического урона", len);
-            strcat(string, "\n{FFFFFF}* При улучшении увеличивает максимальное кол-во HP", len);
-            strcat(string, "\n\n\n{00FF00}Этот скин имеет специальное свойство: не изнашиваться.", len);
+            strcat(string, "\n\n{FFFFFF}* ГЏГ°ГЁ ГіГ«ГіГ·ГёГҐГ­ГЁГЁ ГіГўГҐГ«ГЁГ·ГЁГўГ ГҐГІ Г§Г Г№ГЁГІГі", len);
+            strcat(string, "\n{FFFFFF}* ГЏГ°ГЁ ГіГ«ГіГ·ГёГҐГ­ГЁГЁ ГўГ®Г±Г±ГІГ Г­Г ГўГ«ГЁГўГ ГҐГІ Г§Г¤Г®Г°Г®ГўГјГҐ (ГҐГ±Г«ГЁ Г±Г»ГІГ®Г±ГІГј ГЎГ®Г«ГјГёГҐ 50%)", len);
+            strcat(string, "\n{FFFFFF}* ГЏГ°ГЁ ГіГ«ГіГ·ГёГҐГ­ГЁГЁ ГіГўГҐГ«ГЁГ·ГЁГўГ ГҐГІ ГіГ°Г®Г­", len);
+            strcat(string, "\n{FFFFFF}* ГЏГ°ГЁ ГіГ«ГіГ·ГёГҐГ­ГЁГЁ ГіГўГҐГ«ГЁГ·ГЁГўГ ГҐГІ ГёГ Г­Г± ГЄГ°ГЁГІГЁГ·ГҐГ±ГЄГ®ГЈГ® ГіГ°Г®Г­Г ", len);
+            strcat(string, "\n{FFFFFF}* ГЏГ°ГЁ ГіГ«ГіГ·ГёГҐГ­ГЁГЁ ГіГўГҐГ«ГЁГ·ГЁГўГ ГҐГІ Г¬Г ГЄГ±ГЁГ¬Г Г«ГјГ­Г®ГҐ ГЄГ®Г«-ГўГ® HP", len);
+            strcat(string, "\n\n\n{00FF00}ГќГІГ®ГІ Г±ГЄГЁГ­ ГЁГ¬ГҐГҐГІ Г±ГЇГҐГ¶ГЁГ Г«ГјГ­Г®ГҐ Г±ГўГ®Г©Г±ГІГўГ®: Г­ГҐ ГЁГ§Г­Г ГёГЁГўГ ГІГјГ±Гї.", len);
         }
     }
 
@@ -2496,9 +2496,9 @@ stock SetPlayerAccessoryWeapon(playerid, item, count = 1)
 	}
 
 	ApplyAnimationEx(playerid, "RIFLE", "RIFLE_load", 4.0, 0, 0, 0, 0, 0, 1);
-	f(global_str, 125, "%s[%d] достал оружие из кармана.", PN(playerid), playerid);
+	f(global_str, 125, "%s[%d] Г¤Г®Г±ГІГ Г« Г®Г°ГіГ¦ГЁГҐ ГЁГ§ ГЄГ Г°Г¬Г Г­Г .", PN(playerid), playerid);
     ProxDetector(25.0, playerid, global_str, COLOR_PURPLE);
-	SCMF(playerid, COLOR_VALIK, "[Информация] {FFFFFF}Вы достали из кармана '%s' с боеприпасами %d", ItemsInfo[item][itemName], count);
+	SCMF(playerid, COLOR_VALIK, "[Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї] {FFFFFF}Г‚Г» Г¤Г®Г±ГІГ Г«ГЁ ГЁГ§ ГЄГ Г°Г¬Г Г­Г  '%s' Г± ГЎГ®ГҐГЇГ°ГЁГЇГ Г±Г Г¬ГЁ %d", ItemsInfo[item][itemName], count);
 	DeleteItem(playerid, item, count);
 
 	return closeuse(playerid);
@@ -2508,13 +2508,12 @@ stock AddItem(playerid, itemid, amount = 1, color = 0, id = -1, enchant = 0, men
 {
 if(itemid < 0 || itemid >= sizeof(ItemsInfo) || !amount) return false;
 
-	if(itemid < 0 || itemid >= sizeof(ItemsInfo) || !amount) return false;
 
 	if(IsAAks(itemid))
 		mending = 100;
 
 	if(!(InventoryOpen{playerid} || Int_GetPlayerData(playerid, "OtherInventOpen")))
-   		SCMF(playerid, COLOR_YELLOW, "Вам был добавлен предмет '%s'%s. Откройте инвентарь, используйте %s", ItemsInfo[itemid][itemName], amount >= 2 ? (str_f(" (%d шт)", amount)) : ending ? (str_f(" на %i %s", UNIX_GET_TIME(ending), UNIX_GET_TIME_NAME(ending, true))) : "", GetPlayerLauncher(playerid) == 2 ? "МЕНЮ" : "клавишу 'Y' или /invent");
+   		SCMF(playerid, COLOR_YELLOW, "Г‚Г Г¬ ГЎГ»Г« Г¤Г®ГЎГ ГўГ«ГҐГ­ ГЇГ°ГҐГ¤Г¬ГҐГІ '%s'%s. ГЋГІГЄГ°Г®Г©ГІГҐ ГЁГ­ГўГҐГ­ГІГ Г°Гј, ГЁГ±ГЇГ®Г«ГјГ§ГіГ©ГІГҐ %s", ItemsInfo[itemid][itemName], amount >= 2 ? (str_f(" (%d ГёГІ)", amount)) : ending ? (str_f(" Г­Г  %i %s", UNIX_GET_TIME(ending), UNIX_GET_TIME_NAME(ending, true))) : "", GetPlayerLauncher(playerid) == 2 ? "ГЊГ…ГЌГћ" : "ГЄГ«Г ГўГЁГёГі 'Y' ГЁГ«ГЁ /invent");
 
 	if(GetString(ItemsInfo[itemid][itemName], "DELETED"))
 		return false;
@@ -2532,7 +2531,7 @@ if(itemid < 0 || itemid >= sizeof(ItemsInfo) || !amount) return false;
 				available += stack_limit;
 		}
 		if(available < amount)
-			return SCM(playerid, COLOR_RED, "[Ошибка] {FFFFFF}У вас не хватает места в инвентаре!");
+			return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] {FFFFFF}Г“ ГўГ Г± Г­ГҐ ГµГўГ ГІГ ГҐГІ Г¬ГҐГ±ГІГ  Гў ГЁГ­ГўГҐГ­ГІГ Г°ГҐ!");
 	}
 
 	for(new i; i < PI[playerid][pInvCell]; i++)
@@ -2668,7 +2667,7 @@ stock onboard(playerid)
 	{
 	    RemovePlayerAttachedObject(playerid, 5);
 		SetPlayerAttachedObject(playerid,6,2406,6,0.0000,0.037000,0.000000,1.299999,8.300021,-0.899996,0.583000,1.000000,0.685999);
-		SCM(playerid, COLOR_GREEN, "Вы взяли доску в руку, чтобы его использовать зажмите 'КЛАВИШУ ДЛЯ БЕГА'");
+		SCM(playerid, COLOR_GREEN, "Г‚Г» ГўГ§ГїГ«ГЁ Г¤Г®Г±ГЄГі Гў Г°ГіГЄГі, Г·ГІГ®ГЎГ» ГҐГЈГ® ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ ГІГј Г§Г Г¦Г¬ГЁГІГҐ 'ГЉГ‹ГЂГ‚Г€ГГ“ Г„Г‹Гџ ГЃГ…ГѓГЂ'");
 		return addboard[playerid] = 1;
 	}
 	

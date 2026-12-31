@@ -52,8 +52,8 @@ new TreasurePrize[][E_TREASURE_PRIZE] = {
 
 new Treasure_GalaktionPickup = -1;
 new Treasure_ExchangePickup = -1;
-new Treasure_GalaktionLabel = Text3D:INVALID_3DTEXT_ID;
-new Treasure_ExchangeLabel = Text3D:INVALID_3DTEXT_ID;
+new Text3D:Treasure_GalaktionLabel = Text3D:INVALID_3DTEXT_ID;
+new Text3D:Treasure_ExchangeLabel = Text3D:INVALID_3DTEXT_ID;
 new Treasure_InYard[MAX_PLAYERS];
 new Treasure_View[MAX_PLAYERS];
 new Treasure_SelectedPrize[MAX_PLAYERS];
@@ -83,8 +83,8 @@ stock Treasure_Init()
     mysql_tquery(mysql, "CREATE TABLE IF NOT EXISTS `treasure_player` (`account_id` INT NOT NULL, `dug` INT NOT NULL DEFAULT 0, PRIMARY KEY (`account_id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     Treasure_GalaktionPickup = CreateDynamicPickup(19197, 23, 722.9733, -1010.9571, 32.0040, -1);
     Treasure_ExchangePickup = CreateDynamicPickup(19197, 23, 719.2059, -1005.6346, 32.2513, -1);
-    Treasure_GalaktionLabel = CreateDynamic3DTextLabel("Галактион\n{D3D3D3}Продавец", 0xC7AB65FF, 722.6191, -1011.5609, 32.7040, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
-    Treasure_ExchangeLabel = CreateDynamic3DTextLabel("[ Обменник ]\n\n{FFFFFF}Здесь можно обменять крышки на подарки", 0x73B461FF, 719.2059, -1005.6346, 32.9513, 8.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
+    Treasure_GalaktionLabel = CreateDynamic3DTextLabel("ГѓГ Г«Г ГЄГІГЁГ®Г­\n{D3D3D3}ГЏГ°Г®Г¤Г ГўГҐГ¶", 0xC7AB65FF, 722.6191, -1011.5609, 32.7040, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
+    Treasure_ExchangeLabel = CreateDynamic3DTextLabel("[ ГЋГЎГ¬ГҐГ­Г­ГЁГЄ ]\n\n{FFFFFF}Г‡Г¤ГҐГ±Гј Г¬Г®Г¦Г­Г® Г®ГЎГ¬ГҐГ­ГїГІГј ГЄГ°Г»ГёГЄГЁ Г­Г  ГЇГ®Г¤Г Г°ГЄГЁ", 0x73B461FF, 719.2059, -1005.6346, 32.9513, 8.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
     Treasure_HourStamp = gettime();
     Treasure_HourDigCount = 0;
     for(new i; i < sizeof(Treasure_Pos); i++) Treasure_Pos[i][treasureSet] = true;
@@ -141,14 +141,14 @@ stock Treasure_CloseRadar(playerid)
 stock Treasure_ShowTools(playerid)
 {
     new level = Treasure_Level(playerid), body[1000];
-    format(body, sizeof(body), "{959595}Наименование товара\t{959595}Опыт кладоискателя\t{959595}Крышечки R-Cola\t{959595}Цена\n{FFFFFF}Лопата классическая\t{97CD7C}-\t{97CD7C}-\t{97CD7C}8000 руб.\n{FFFFFF}Лопата профессиональная\t{97CD7C}от 5 уровня\t{97CD7C}50000 шт.\t{97CD7C}-\n{FFFFFF}Лопата золотоискателя\t{97CD7C}от 10 уровня\t{97CD7C}100000 шт.\t{97CD7C}-\n{FFFFFF}Металлоискатель классический\t{97CD7C}-\t{97CD7C}-\t{97CD7C}10000 руб.\n{FFFFFF}Металлоискатель улучшенный\t{97CD7C}от 3 уровня\t{97CD7C}5000 шт.\t{97CD7C}-\n{FFFFFF}Металлоискатель профессиональный\t{97CD7C}от 5 уровня\t{97CD7C}10000 шт.\t{97CD7C}-\n{FFFFFF}Металлоискатель военный\t{97CD7C}от 10 уровня\t{97CD7C}15000 шт.\t{97CD7C}-");
-    SPD(playerid, 320, DIALOG_STYLE_TABLIST_HEADERS, (str_f("{F15F2C}Лавка (Ваш уровень %d)", level)), body, "Купить", "Назад");
+    format(body, sizeof(body), "{959595}ГЌГ ГЁГ¬ГҐГ­Г®ГўГ Г­ГЁГҐ ГІГ®ГўГ Г°Г \t{959595}ГЋГЇГ»ГІ ГЄГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гї\t{959595}ГЉГ°Г»ГёГҐГ·ГЄГЁ R-Cola\t{959595}Г–ГҐГ­Г \n{FFFFFF}Г‹Г®ГЇГ ГІГ  ГЄГ«Г Г±Г±ГЁГ·ГҐГ±ГЄГ Гї\t{97CD7C}-\t{97CD7C}-\t{97CD7C}8000 Г°ГіГЎ.\n{FFFFFF}Г‹Г®ГЇГ ГІГ  ГЇГ°Г®ГґГҐГ±Г±ГЁГ®Г­Г Г«ГјГ­Г Гї\t{97CD7C}Г®ГІ 5 ГіГ°Г®ГўГ­Гї\t{97CD7C}50000 ГёГІ.\t{97CD7C}-\n{FFFFFF}Г‹Г®ГЇГ ГІГ  Г§Г®Г«Г®ГІГ®ГЁГ±ГЄГ ГІГҐГ«Гї\t{97CD7C}Г®ГІ 10 ГіГ°Г®ГўГ­Гї\t{97CD7C}100000 ГёГІ.\t{97CD7C}-\n{FFFFFF}ГЊГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«Гј ГЄГ«Г Г±Г±ГЁГ·ГҐГ±ГЄГЁГ©\t{97CD7C}-\t{97CD7C}-\t{97CD7C}10000 Г°ГіГЎ.\n{FFFFFF}ГЊГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«Гј ГіГ«ГіГ·ГёГҐГ­Г­Г»Г©\t{97CD7C}Г®ГІ 3 ГіГ°Г®ГўГ­Гї\t{97CD7C}5000 ГёГІ.\t{97CD7C}-\n{FFFFFF}ГЊГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«Гј ГЇГ°Г®ГґГҐГ±Г±ГЁГ®Г­Г Г«ГјГ­Г»Г©\t{97CD7C}Г®ГІ 5 ГіГ°Г®ГўГ­Гї\t{97CD7C}10000 ГёГІ.\t{97CD7C}-\n{FFFFFF}ГЊГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«Гј ГўГ®ГҐГ­Г­Г»Г©\t{97CD7C}Г®ГІ 10 ГіГ°Г®ГўГ­Гї\t{97CD7C}15000 ГёГІ.\t{97CD7C}-");
+    SPD(playerid, 320, DIALOG_STYLE_TABLIST_HEADERS, (str_f("{F15F2C}Г‹Г ГўГЄГ  (Г‚Г Гё ГіГ°Г®ГўГҐГ­Гј %d)", level)), body, "ГЉГіГЇГЁГІГј", "ГЌГ Г§Г Г¤");
     return 1;
 }
 
 stock Treasure_ShowHelp(playerid)
 {
-    SPD(playerid, 321, DIALOG_STYLE_LIST, "{F15F2C}Лавка кладоискателя > Помощь", "Чем отличаются лопаты?\nЧем отличаются металлоискатели?\nЗачем нужны крышечки R-Cola?\nКак прокачать уровень кладоискателя?\nГде искать клады?\nЧто можно откопать?", "Далее", "Закрыть");
+    SPD(playerid, 321, DIALOG_STYLE_LIST, "{F15F2C}Г‹Г ГўГЄГ  ГЄГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гї > ГЏГ®Г¬Г®Г№Гј", "Г—ГҐГ¬ Г®ГІГ«ГЁГ·Г ГѕГІГ±Гї Г«Г®ГЇГ ГІГ»?\nГ—ГҐГ¬ Г®ГІГ«ГЁГ·Г ГѕГІГ±Гї Г¬ГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«ГЁ?\nГ‡Г Г·ГҐГ¬ Г­ГіГ¦Г­Г» ГЄГ°Г»ГёГҐГ·ГЄГЁ R-Cola?\nГЉГ ГЄ ГЇГ°Г®ГЄГ Г·Г ГІГј ГіГ°Г®ГўГҐГ­Гј ГЄГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гї?\nГѓГ¤ГҐ ГЁГ±ГЄГ ГІГј ГЄГ«Г Г¤Г»?\nГ—ГІГ® Г¬Г®Г¦Г­Г® Г®ГІГЄГ®ГЇГ ГІГј?", "Г„Г Г«ГҐГҐ", "Г‡Г ГЄГ°Г»ГІГј");
     return 1;
 }
 
@@ -159,36 +159,36 @@ stock Treasure_ShowHelpPage(playerid, page)
     {
         case 0:
         {
-            title = "{F15F2C}Кладоискатель > помощь";
-            body = "{73B461}[ Чем отличаются лопаты? ]{FFFFFF}\n\n{FDCF28}Лопата классическая{FFFFFF}\nБазовая лопата без бонуса к количеству наград.\n\n{FDCF28}Лопата профессиональная{FFFFFF}\nЧаще находит предметы в слотах 4–5. Может удвоить количество стакающихся наград.\n\n{FDCF28}Лопата золотоискателя и Могильная лопата{FFFFFF}\nЧаще находят предметы и чертежи в слотах 4–5. Могут увеличить количество стакающихся наград в 2, 3 или 5 раз.\n\n{FDCF28}Легендарный клад можно найти только с Лопатой золотоискателя или Могильной лопатой.";
+            title = "{F15F2C}ГЉГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гј > ГЇГ®Г¬Г®Г№Гј";
+            body = "{73B461}[ Г—ГҐГ¬ Г®ГІГ«ГЁГ·Г ГѕГІГ±Гї Г«Г®ГЇГ ГІГ»? ]{FFFFFF}\n\n{FDCF28}Г‹Г®ГЇГ ГІГ  ГЄГ«Г Г±Г±ГЁГ·ГҐГ±ГЄГ Гї{FFFFFF}\nГЃГ Г§Г®ГўГ Гї Г«Г®ГЇГ ГІГ  ГЎГҐГ§ ГЎГ®Г­ГіГ±Г  ГЄ ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГі Г­Г ГЈГ°Г Г¤.\n\n{FDCF28}Г‹Г®ГЇГ ГІГ  ГЇГ°Г®ГґГҐГ±Г±ГЁГ®Г­Г Г«ГјГ­Г Гї{FFFFFF}\nГ—Г Г№ГҐ Г­Г ГµГ®Г¤ГЁГІ ГЇГ°ГҐГ¤Г¬ГҐГІГ» Гў Г±Г«Г®ГІГ Гµ 4вЂ“5. ГЊГ®Г¦ГҐГІ ГіГ¤ГўГ®ГЁГІГј ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ® Г±ГІГ ГЄГ ГѕГ№ГЁГµГ±Гї Г­Г ГЈГ°Г Г¤.\n\n{FDCF28}Г‹Г®ГЇГ ГІГ  Г§Г®Г«Г®ГІГ®ГЁГ±ГЄГ ГІГҐГ«Гї ГЁ ГЊГ®ГЈГЁГ«ГјГ­Г Гї Г«Г®ГЇГ ГІГ {FFFFFF}\nГ—Г Г№ГҐ Г­Г ГµГ®Г¤ГїГІ ГЇГ°ГҐГ¤Г¬ГҐГІГ» ГЁ Г·ГҐГ°ГІГҐГ¦ГЁ Гў Г±Г«Г®ГІГ Гµ 4вЂ“5. ГЊГ®ГЈГіГІ ГіГўГҐГ«ГЁГ·ГЁГІГј ГЄГ®Г«ГЁГ·ГҐГ±ГІГўГ® Г±ГІГ ГЄГ ГѕГ№ГЁГµГ±Гї Г­Г ГЈГ°Г Г¤ Гў 2, 3 ГЁГ«ГЁ 5 Г°Г Г§.\n\n{FDCF28}Г‹ГҐГЈГҐГ­Г¤Г Г°Г­Г»Г© ГЄГ«Г Г¤ Г¬Г®Г¦Г­Г® Г­Г Г©ГІГЁ ГІГ®Г«ГјГЄГ® Г± Г‹Г®ГЇГ ГІГ®Г© Г§Г®Г«Г®ГІГ®ГЁГ±ГЄГ ГІГҐГ«Гї ГЁГ«ГЁ ГЊГ®ГЈГЁГ«ГјГ­Г®Г© Г«Г®ГЇГ ГІГ®Г©.";
         }
         case 1:
         {
-            title = "{F15F2C}Кладоискатель > помощь";
-            body = "{73B461}[ Чем отличаются металлоискатели? ]{FFFFFF}\n\n{FDCF28}Металлоискатель классический{FFFFFF}\nРадиус копки — 1.0 м. Бонус к шансу предмета в слотах 4–5 — +0%.\n\n{FDCF28}Металлоискатель улучшенный{FFFFFF}\nРадиус копки — 1.0 м. Бонус к шансу предмета в слотах 4–5 — +3%.\n\n{FDCF28}Металлоискатель профессиональный{FFFFFF}\nРадиус копки — 2.0 м. Бонус к шансу предмета в слотах 4–5 — +5%.\n\n{FDCF28}Металлоискатель военный{FFFFFF}\nРадиус копки — 3.5 м. Бонус к шансу предмета в слотах 4–5 — +7%.\n\n{FDCF28}Хэллоуинский, атомный и демонические металлоискатели{FFFFFF}\nРадиус копки — 2.0 м. Бонус к шансу предмета в слотах 4–5 — +7%.\n\n{FDCF28}Бонусы демонических металлоискателей зависят от цвета. Двойная награда не перемножается с другими множителями — применяется больший.";
+            title = "{F15F2C}ГЉГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гј > ГЇГ®Г¬Г®Г№Гј";
+            body = "{73B461}[ Г—ГҐГ¬ Г®ГІГ«ГЁГ·Г ГѕГІГ±Гї Г¬ГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«ГЁ? ]{FFFFFF}\n\n{FDCF28}ГЊГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«Гј ГЄГ«Г Г±Г±ГЁГ·ГҐГ±ГЄГЁГ©{FFFFFF}\nГђГ Г¤ГЁГіГ± ГЄГ®ГЇГЄГЁ вЂ” 1.0 Г¬. ГЃГ®Г­ГіГ± ГЄ ГёГ Г­Г±Гі ГЇГ°ГҐГ¤Г¬ГҐГІГ  Гў Г±Г«Г®ГІГ Гµ 4вЂ“5 вЂ” +0%.\n\n{FDCF28}ГЊГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«Гј ГіГ«ГіГ·ГёГҐГ­Г­Г»Г©{FFFFFF}\nГђГ Г¤ГЁГіГ± ГЄГ®ГЇГЄГЁ вЂ” 1.0 Г¬. ГЃГ®Г­ГіГ± ГЄ ГёГ Г­Г±Гі ГЇГ°ГҐГ¤Г¬ГҐГІГ  Гў Г±Г«Г®ГІГ Гµ 4вЂ“5 вЂ” +3%.\n\n{FDCF28}ГЊГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«Гј ГЇГ°Г®ГґГҐГ±Г±ГЁГ®Г­Г Г«ГјГ­Г»Г©{FFFFFF}\nГђГ Г¤ГЁГіГ± ГЄГ®ГЇГЄГЁ вЂ” 2.0 Г¬. ГЃГ®Г­ГіГ± ГЄ ГёГ Г­Г±Гі ГЇГ°ГҐГ¤Г¬ГҐГІГ  Гў Г±Г«Г®ГІГ Гµ 4вЂ“5 вЂ” +5%.\n\n{FDCF28}ГЊГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«Гј ГўГ®ГҐГ­Г­Г»Г©{FFFFFF}\nГђГ Г¤ГЁГіГ± ГЄГ®ГЇГЄГЁ вЂ” 3.5 Г¬. ГЃГ®Г­ГіГ± ГЄ ГёГ Г­Г±Гі ГЇГ°ГҐГ¤Г¬ГҐГІГ  Гў Г±Г«Г®ГІГ Гµ 4вЂ“5 вЂ” +7%.\n\n{FDCF28}Г•ГЅГ«Г«Г®ГіГЁГ­Г±ГЄГЁГ©, Г ГІГ®Г¬Г­Г»Г© ГЁ Г¤ГҐГ¬Г®Г­ГЁГ·ГҐГ±ГЄГЁГҐ Г¬ГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«ГЁ{FFFFFF}\nГђГ Г¤ГЁГіГ± ГЄГ®ГЇГЄГЁ вЂ” 2.0 Г¬. ГЃГ®Г­ГіГ± ГЄ ГёГ Г­Г±Гі ГЇГ°ГҐГ¤Г¬ГҐГІГ  Гў Г±Г«Г®ГІГ Гµ 4вЂ“5 вЂ” +7%.\n\n{FDCF28}ГЃГ®Г­ГіГ±Г» Г¤ГҐГ¬Г®Г­ГЁГ·ГҐГ±ГЄГЁГµ Г¬ГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«ГҐГ© Г§Г ГўГЁГ±ГїГІ Г®ГІ Г¶ГўГҐГІГ . Г„ГўГ®Г©Г­Г Гї Г­Г ГЈГ°Г Г¤Г  Г­ГҐ ГЇГҐГ°ГҐГ¬Г­Г®Г¦Г ГҐГІГ±Гї Г± Г¤Г°ГіГЈГЁГ¬ГЁ Г¬Г­Г®Г¦ГЁГІГҐГ«ГїГ¬ГЁ вЂ” ГЇГ°ГЁГ¬ГҐГ­ГїГҐГІГ±Гї ГЎГ®Г«ГјГёГЁГ©.";
         }
         case 2:
         {
-            title = "{F15F2C}Кладоискатель > помощь";
-            body = "{73B461}[ Что такое крышечки R-Cola? ]{FFFFFF}\n\nЭто особая валюта на этой свалке, за которую продавец предлагает улучшенные инструменты для поиска. С ними появляется возможность найти более ценные призы. Если они не нужны, их можно продать другим игрокам.";
+            title = "{F15F2C}ГЉГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гј > ГЇГ®Г¬Г®Г№Гј";
+            body = "{73B461}[ Г—ГІГ® ГІГ ГЄГ®ГҐ ГЄГ°Г»ГёГҐГ·ГЄГЁ R-Cola? ]{FFFFFF}\n\nГќГІГ® Г®Г±Г®ГЎГ Гї ГўГ Г«ГѕГІГ  Г­Г  ГЅГІГ®Г© Г±ГўГ Г«ГЄГҐ, Г§Г  ГЄГ®ГІГ®Г°ГіГѕ ГЇГ°Г®Г¤Г ГўГҐГ¶ ГЇГ°ГҐГ¤Г«Г ГЈГ ГҐГІ ГіГ«ГіГ·ГёГҐГ­Г­Г»ГҐ ГЁГ­Г±ГІГ°ГіГ¬ГҐГ­ГІГ» Г¤Г«Гї ГЇГ®ГЁГ±ГЄГ . Г‘ Г­ГЁГ¬ГЁ ГЇГ®ГїГўГ«ГїГҐГІГ±Гї ГўГ®Г§Г¬Г®Г¦Г­Г®Г±ГІГј Г­Г Г©ГІГЁ ГЎГ®Г«ГҐГҐ Г¶ГҐГ­Г­Г»ГҐ ГЇГ°ГЁГ§Г». Г…Г±Г«ГЁ Г®Г­ГЁ Г­ГҐ Г­ГіГ¦Г­Г», ГЁГµ Г¬Г®Г¦Г­Г® ГЇГ°Г®Г¤Г ГІГј Г¤Г°ГіГЈГЁГ¬ ГЁГЈГ°Г®ГЄГ Г¬.";
         }
         case 3:
         {
-            title = "{F15F2C}Навык кладоискателя";
-            format(body, sizeof(body), "{73B461}[ Как прокачать уровень кладоискателя? ]{FFFFFF}\n\nЧтобы прокачать уровень, необходимо выкапывать клады.\n\n1 уровень — с самого начала.\n2 уровень — 100 кладов.\n3 уровень — 110 кладов.\n4 уровень — 120 кладов.\n5 уровень — 130 кладов.\n6 уровень — 140 кладов.\n7 уровень — 150 кладов.\n8 уровень — 160 кладов.\n9 уровень — 170 кладов.\n10 уровень — 180 кладов.\n\n{73B461}Ваш текущий уровень:{FFFFFF} %d\n{73B461}Количество выкопанных кладов:{FFFFFF} %d\n\n{CCCCCC}Каждый уровень добавляет +1%% к базовому шансу особых кладов.", Treasure_Level(playerid), Treasure_DigCount[playerid]);
+            title = "{F15F2C}ГЌГ ГўГ»ГЄ ГЄГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гї";
+            format(body, sizeof(body), "{73B461}[ ГЉГ ГЄ ГЇГ°Г®ГЄГ Г·Г ГІГј ГіГ°Г®ГўГҐГ­Гј ГЄГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гї? ]{FFFFFF}\n\nГ—ГІГ®ГЎГ» ГЇГ°Г®ГЄГ Г·Г ГІГј ГіГ°Г®ГўГҐГ­Гј, Г­ГҐГ®ГЎГµГ®Г¤ГЁГ¬Г® ГўГ»ГЄГ ГЇГ»ГўГ ГІГј ГЄГ«Г Г¤Г».\n\n1 ГіГ°Г®ГўГҐГ­Гј вЂ” Г± Г±Г Г¬Г®ГЈГ® Г­Г Г·Г Г«Г .\n2 ГіГ°Г®ГўГҐГ­Гј вЂ” 100 ГЄГ«Г Г¤Г®Гў.\n3 ГіГ°Г®ГўГҐГ­Гј вЂ” 110 ГЄГ«Г Г¤Г®Гў.\n4 ГіГ°Г®ГўГҐГ­Гј вЂ” 120 ГЄГ«Г Г¤Г®Гў.\n5 ГіГ°Г®ГўГҐГ­Гј вЂ” 130 ГЄГ«Г Г¤Г®Гў.\n6 ГіГ°Г®ГўГҐГ­Гј вЂ” 140 ГЄГ«Г Г¤Г®Гў.\n7 ГіГ°Г®ГўГҐГ­Гј вЂ” 150 ГЄГ«Г Г¤Г®Гў.\n8 ГіГ°Г®ГўГҐГ­Гј вЂ” 160 ГЄГ«Г Г¤Г®Гў.\n9 ГіГ°Г®ГўГҐГ­Гј вЂ” 170 ГЄГ«Г Г¤Г®Гў.\n10 ГіГ°Г®ГўГҐГ­Гј вЂ” 180 ГЄГ«Г Г¤Г®Гў.\n\n{73B461}Г‚Г Гё ГІГҐГЄГіГ№ГЁГ© ГіГ°Г®ГўГҐГ­Гј:{FFFFFF} %d\n{73B461}ГЉГ®Г«ГЁГ·ГҐГ±ГІГўГ® ГўГ»ГЄГ®ГЇГ Г­Г­Г»Гµ ГЄГ«Г Г¤Г®Гў:{FFFFFF} %d\n\n{CCCCCC}ГЉГ Г¦Г¤Г»Г© ГіГ°Г®ГўГҐГ­Гј Г¤Г®ГЎГ ГўГ«ГїГҐГІ +1%% ГЄ ГЎГ Г§Г®ГўГ®Г¬Гі ГёГ Г­Г±Гі Г®Г±Г®ГЎГ»Гµ ГЄГ«Г Г¤Г®Гў.", Treasure_Level(playerid), Treasure_DigCount[playerid]);
         }
         case 4:
         {
-            title = "{F15F2C}Кладоискатель > помощь";
-            body = "{73B461}[ Где искать клады? ]{FFFFFF}\n\nРабочая площадка находится на свалке за городом. Металлоискатель работает только на территории кладоискателя. Наденьте металлоискатель и лопату, дождитесь сигнала радара и нажмите F возле обнаруженного места.";
+            title = "{F15F2C}ГЉГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гј > ГЇГ®Г¬Г®Г№Гј";
+            body = "{73B461}[ ГѓГ¤ГҐ ГЁГ±ГЄГ ГІГј ГЄГ«Г Г¤Г»? ]{FFFFFF}\n\nГђГ ГЎГ®Г·Г Гї ГЇГ«Г®Г№Г Г¤ГЄГ  Г­Г ГµГ®Г¤ГЁГІГ±Гї Г­Г  Г±ГўГ Г«ГЄГҐ Г§Г  ГЈГ®Г°Г®Г¤Г®Г¬. ГЊГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«Гј Г°Г ГЎГ®ГІГ ГҐГІ ГІГ®Г«ГјГЄГ® Г­Г  ГІГҐГ°Г°ГЁГІГ®Г°ГЁГЁ ГЄГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гї. ГЌГ Г¤ГҐГ­ГјГІГҐ Г¬ГҐГІГ Г«Г«Г®ГЁГ±ГЄГ ГІГҐГ«Гј ГЁ Г«Г®ГЇГ ГІГі, Г¤Г®Г¦Г¤ГЁГІГҐГ±Гј Г±ГЁГЈГ­Г Г«Г  Г°Г Г¤Г Г°Г  ГЁ Г­Г Г¦Г¬ГЁГІГҐ F ГўГ®Г§Г«ГҐ Г®ГЎГ­Г Г°ГіГ¦ГҐГ­Г­Г®ГЈГ® Г¬ГҐГ±ГІГ .";
         }
         case 5:
         {
-            title = "{F15F2C}Кладоискатель > помощь";
-            body = "{73B461}[ Что можно откопать? ]{FFFFFF}\n\nПод землей встречаются предметы, элементы одежды, аксессуары, крышечки R-Cola и редкие уникальные награды. Список наград формируется сервером при раскопке.";
+            title = "{F15F2C}ГЉГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гј > ГЇГ®Г¬Г®Г№Гј";
+            body = "{73B461}[ Г—ГІГ® Г¬Г®Г¦Г­Г® Г®ГІГЄГ®ГЇГ ГІГј? ]{FFFFFF}\n\nГЏГ®Г¤ Г§ГҐГ¬Г«ГҐГ© ГўГ±ГІГ°ГҐГ·Г ГѕГІГ±Гї ГЇГ°ГҐГ¤Г¬ГҐГІГ», ГЅГ«ГҐГ¬ГҐГ­ГІГ» Г®Г¤ГҐГ¦Г¤Г», Г ГЄГ±ГҐГ±Г±ГіГ Г°Г», ГЄГ°Г»ГёГҐГ·ГЄГЁ R-Cola ГЁ Г°ГҐГ¤ГЄГЁГҐ ГіГ­ГЁГЄГ Г«ГјГ­Г»ГҐ Г­Г ГЈГ°Г Г¤Г». Г‘ГЇГЁГ±Г®ГЄ Г­Г ГЈГ°Г Г¤ ГґГ®Г°Г¬ГЁГ°ГіГҐГІГ±Гї Г±ГҐГ°ГўГҐГ°Г®Г¬ ГЇГ°ГЁ Г°Г Г±ГЄГ®ГЇГЄГҐ.";
         }
     }
-    SPD(playerid, 322, DIALOG_STYLE_MSGBOX, title, body, "Назад", "");
+    SPD(playerid, 322, DIALOG_STYLE_MSGBOX, title, body, "ГЌГ Г§Г Г¤", "");
     return 1;
 }
 
@@ -207,14 +207,14 @@ stock Treasure_BuyTool(playerid, listitem)
         default: return 0;
     }
     if((listitem == 1 && level < 5) || (listitem == 2 && level < 10) || (listitem == 4 && level < 3) || (listitem == 5 && level < 5) || (listitem == 6 && level < 10))
-        return Treasure_Notify(playerid, "error", "Ошибка", "Недостаточный уровень навыка кладоискателя", 2500);
-    if(cash && PI[playerid][pMoney] < cash) return Treasure_Notify(playerid, "error", "Ошибка", "Недостаточно денег", 2500);
-    if(caps && GetCount(playerid, 1209) < caps) return Treasure_Notify(playerid, "error", "Ошибка", "Недостаточно крышечек R-Cola", 2500);
-    if(!AddItem(playerid, itemid, 1)) return Treasure_Notify(playerid, "error", "Ошибка", "Недостаточно места в инвентаре", 2500);
+        return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "ГЌГҐГ¤Г®Г±ГІГ ГІГ®Г·Г­Г»Г© ГіГ°Г®ГўГҐГ­Гј Г­Г ГўГ»ГЄГ  ГЄГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гї", 2500);
+    if(cash && PI[playerid][pMoney] < cash) return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "ГЌГҐГ¤Г®Г±ГІГ ГІГ®Г·Г­Г® Г¤ГҐГ­ГҐГЈ", 2500);
+    if(caps && GetCount(playerid, 1209) < caps) return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "ГЌГҐГ¤Г®Г±ГІГ ГІГ®Г·Г­Г® ГЄГ°Г»ГёГҐГ·ГҐГЄ R-Cola", 2500);
+    if(!AddItem(playerid, itemid, 1)) return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "ГЌГҐГ¤Г®Г±ГІГ ГІГ®Г·Г­Г® Г¬ГҐГ±ГІГ  Гў ГЁГ­ГўГҐГ­ГІГ Г°ГҐ", 2500);
     if(cash) GiveMoney(playerid, -cash);
     if(caps) DeleteItem(playerid, 1209, caps);
     SaveInventory(playerid);
-    Treasure_Notify(playerid, "succeeded", "Успешно", (str_f("Вы успешно приобрели %s", ItemsInfo[itemid][itemName])), 4000);
+    Treasure_Notify(playerid, "succeeded", "Г“Г±ГЇГҐГёГ­Г®", (str_f("Г‚Г» ГіГ±ГЇГҐГёГ­Г® ГЇГ°ГЁГ®ГЎГ°ГҐГ«ГЁ %s", ItemsInfo[itemid][itemName])), 4000);
     return 1;
 }
 
@@ -234,7 +234,7 @@ stock Treasure_ShowExchange(playerid)
     cursorPlayer(playerid, 57, true);
     hidePlayerHud(playerid);
     executeEvent(playerid, 0, "window.executeEvent('cef.hud.updateVisibleComponents', JSON.stringify([[]]));");
-    executeEvent(playerid, 0, "window.executeEvent('event.mountain.testDrive.initializeText', '[{\"title\":\"Обменник\",\"desc\":\"Обменивайте крышечки на подарки\"}]');");
+    executeEvent(playerid, 0, "window.executeEvent('event.mountain.testDrive.initializeText', '[{\"title\":\"ГЋГЎГ¬ГҐГ­Г­ГЁГЄ\",\"desc\":\"ГЋГЎГ¬ГҐГ­ГЁГўГ Г©ГІГҐ ГЄГ°Г»ГёГҐГ·ГЄГЁ Г­Г  ГЇГ®Г¤Г Г°ГЄГЁ\"}]');");
     executeEvent(playerid, 0, (str_f("window.executeEvent('event.mountain.testDrive.addVehicles', '[[%s]]');", json)));
     return 1;
 }
@@ -247,7 +247,7 @@ stock Treasure_ShowPrizeCatalog(playerid)
     {
         new itemid = TreasureIDPlayer[playerid][i];
         if(itemid < 0 || itemid >= sizeof(ItemsInfo)) continue;
-        format(entry, sizeof(entry), "{\"id\":%d,\"title\":\"%s\",\"img\":\"%d.webp\",\"price\":0,\"currency\":\"Приз\"}%s", i, ItemsInfo[itemid][itemName], ItemsInfo[itemid][itemModel], i == 4 ? "" : ",");
+        format(entry, sizeof(entry), "{\"id\":%d,\"title\":\"%s\",\"img\":\"%d.webp\",\"price\":0,\"currency\":\"ГЏГ°ГЁГ§\"}%s", i, ItemsInfo[itemid][itemName], ItemsInfo[itemid][itemModel], i == 4 ? "" : ",");
         strcat(json, entry, sizeof(json));
     }
     Treasure_View[playerid] = 1;
@@ -256,7 +256,7 @@ stock Treasure_ShowPrizeCatalog(playerid)
     executeEvent(playerid, 0, "window.executeEvent('event.setActiveView', '[\"ShopCatalog\"]');");
     cursorPlayer(playerid, 1, true);
     hidePlayerHud(playerid);
-    executeEvent(playerid, 0, "window.executeEvent('event.mountain.testDrive.initializeText', '[{\"title\":\"Клад\",\"desc\":\"Содержимое клада\"}]');");
+    executeEvent(playerid, 0, "window.executeEvent('event.mountain.testDrive.initializeText', '[{\"title\":\"ГЉГ«Г Г¤\",\"desc\":\"Г‘Г®Г¤ГҐГ°Г¦ГЁГ¬Г®ГҐ ГЄГ«Г Г¤Г \"}]');");
     executeEvent(playerid, 0, (str_f("window.executeEvent('event.mountain.testDrive.addVehicles', '[[%s]]');", json)));
     return 1;
 }
@@ -291,7 +291,7 @@ stock TreasureFunction(playerid, id_function, id = 0)
                     executeEvent(playerid, 0, "window.executeEvent('event.setActiveView', '[\"DetectorRadar\"]');");
                     executeEvent(playerid, 0, "window.executeEvent('event.detector-radar.setRadarLevel', '[0]');");
                     executeEvent(playerid, 0, "window.executeEvent('event.detector-radar.setBlinkingTime', '[1.399999]');");
-                    return Treasure_Notify(playerid, "error", "Ошибка", "Здесь нечего выкапывать", 2300);
+                    return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "Г‡Г¤ГҐГ±Гј Г­ГҐГ·ГҐГЈГ® ГўГ»ГЄГ ГЇГ»ГўГ ГІГј", 2300);
                 }
                 pTemp[playerid][tCladId] = id_zone;
                 pTemp[playerid][tZoneStats] = true;
@@ -313,15 +313,15 @@ stock TreasureFunction(playerid, id_function, id = 0)
         {
             if(!pTemp[playerid][tZoneStats] || !Treasure_InYard[playerid]) return 0;
             if(AksSlot[playerid][0][3] < 1205 || AksSlot[playerid][0][3] > 1207)
-                return Treasure_Notify(playerid, "error", "Ошибка", "Сначала наденьте лопату", 2300);
+                return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "Г‘Г­Г Г·Г Г«Г  Г­Г Г¤ГҐГ­ГјГІГҐ Г«Г®ГЇГ ГІГі", 2300);
             if(gettime() - Treasure_HourStamp >= 3600)
             {
                 Treasure_HourStamp = gettime();
                 Treasure_HourDigCount = 0;
                 for(new i; i < sizeof(Treasure_Pos); i++) Treasure_Pos[i][treasureSet] = true;
             }
-            if(Treasure_HourDigCount >= 120) return Treasure_Notify(playerid, "error", "Ошибка", "Лимит кладов на этот час исчерпан", 2500);
-            if(!Treasure_Pos[pTemp[playerid][tCladId]][treasureSet]) return Treasure_Notify(playerid, "error", "Ошибка", "Здесь нечего выкапывать", 2300);
+            if(Treasure_HourDigCount >= 120) return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "Г‹ГЁГ¬ГЁГІ ГЄГ«Г Г¤Г®Гў Г­Г  ГЅГІГ®ГІ Г·Г Г± ГЁГ±Г·ГҐГ°ГЇГ Г­", 2500);
+            if(!Treasure_Pos[pTemp[playerid][tCladId]][treasureSet]) return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "Г‡Г¤ГҐГ±Гј Г­ГҐГ·ГҐГЈГ® ГўГ»ГЄГ ГЇГ»ГўГ ГІГј", 2300);
             for(new i; i < 5; i++)
             {
                 new prize_index = random(sizeof(TreasurePrize));
@@ -344,9 +344,9 @@ stock TreasureFunction(playerid, id_function, id = 0)
         {
             if(!pTemp[playerid][tZoneStats] || !Treasure_InYard[playerid]) return 0;
             if(!Treasure_Pos[pTemp[playerid][tCladId]][treasureSet] || !IsPlayerInRangeOfPoint(playerid, 2.0, Treasure_Pos[pTemp[playerid][tCladId]][treasurePos][0], Treasure_Pos[pTemp[playerid][tCladId]][treasurePos][1], Treasure_Pos[pTemp[playerid][tCladId]][treasurePos][2]))
-                return Treasure_Notify(playerid, "error", "Ошибка", "Здесь нечего выкапывать", 2300);
+                return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "Г‡Г¤ГҐГ±Гј Г­ГҐГ·ГҐГЈГ® ГўГ»ГЄГ ГЇГ»ГўГ ГІГј", 2300);
             if(AksSlot[playerid][0][3] < 1205 || AksSlot[playerid][0][3] > 1207)
-                return Treasure_Notify(playerid, "error", "Ошибка", "Сначала наденьте лопату", 2300);
+                return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "Г‘Г­Г Г·Г Г«Г  Г­Г Г¤ГҐГ­ГјГІГҐ Г«Г®ГЇГ ГІГі", 2300);
             hidePlayerHud(playerid);
             executeEvent(playerid, 0, "window.executeEvent('cef.hud.updateVisibleComponents', JSON.stringify([[]]));");
             executeEvent(playerid, 0, "window.executeEvent('event.setActiveView', '[\"Excavations\"]');");
@@ -419,12 +419,12 @@ stock Treasure_OnPickup(playerid, pickupid)
 {
     if(pickupid == Treasure_GalaktionPickup)
     {
-        executeEvent(playerid, 0, "window.executeEvent('hud.interactionButton.initializeTitle', '[\"ALT\",\"Поговорить\"]');");
+        executeEvent(playerid, 0, "window.executeEvent('hud.interactionButton.initializeTitle', '[\"ALT\",\"ГЏГ®ГЈГ®ГўГ®Г°ГЁГІГј\"]');");
         return 1;
     }
     if(pickupid == Treasure_ExchangePickup)
     {
-        executeEvent(playerid, 0, "window.executeEvent('hud.interactionButton.initializeTitle', '[\"ALT\",\"Обменять\"]');");
+        executeEvent(playerid, 0, "window.executeEvent('hud.interactionButton.initializeTitle', '[\"ALT\",\"ГЋГЎГ¬ГҐГ­ГїГІГј\"]');");
         return 1;
     }
     return 0;
@@ -442,7 +442,7 @@ stock Treasure_OnKeyStateChange(playerid, newkeys, oldkeys)
     {
         if(IsPlayerInRangeOfPoint(playerid, 2.5, 722.6191, -1011.5609, 32.7040))
         {
-            SPD(playerid, 319, DIALOG_STYLE_LIST, "{F15F2C}Лавка кладоискателя", "Купить инструменты\nПомощь", "Далее", "Закрыть");
+            SPD(playerid, 319, DIALOG_STYLE_LIST, "{F15F2C}Г‹Г ГўГЄГ  ГЄГ«Г Г¤Г®ГЁГ±ГЄГ ГІГҐГ«Гї", "ГЉГіГЇГЁГІГј ГЁГ­Г±ГІГ°ГіГ¬ГҐГ­ГІГ»\nГЏГ®Г¬Г®Г№Гј", "Г„Г Г«ГҐГҐ", "Г‡Г ГЄГ°Г»ГІГј");
             return 1;
         }
         if(IsPlayerInRangeOfPoint(playerid, 2.5, 719.2059, -1005.6346, 32.9513))
@@ -510,11 +510,11 @@ stock Treasure_HandleDialog(playerid, dialogid, response, listitem, const inputt
         Treasure_View[playerid] = 0;
         Treasure_ExchangeItem[playerid] = -1;
         if(!response) return 1;
-        if(GetCount(playerid, 1209) < price) return Treasure_Notify(playerid, "error", "Ошибка", "Недостаточно крышечек R-Cola", 2500);
-        if(!AddItem(playerid, itemid, 1)) return Treasure_Notify(playerid, "error", "Ошибка", "Недостаточно места в инвентаре", 2500);
+        if(GetCount(playerid, 1209) < price) return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "ГЌГҐГ¤Г®Г±ГІГ ГІГ®Г·Г­Г® ГЄГ°Г»ГёГҐГ·ГҐГЄ R-Cola", 2500);
+        if(!AddItem(playerid, itemid, 1)) return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "ГЌГҐГ¤Г®Г±ГІГ ГІГ®Г·Г­Г® Г¬ГҐГ±ГІГ  Гў ГЁГ­ГўГҐГ­ГІГ Г°ГҐ", 2500);
         DeleteItem(playerid, 1209, price);
         SaveInventory(playerid);
-        Treasure_Notify(playerid, "succeeded", "Успешно", (str_f("Вы приобрели %s", ItemsInfo[itemid][itemName])), 4000);
+        Treasure_Notify(playerid, "succeeded", "Г“Г±ГЇГҐГёГ­Г®", (str_f("Г‚Г» ГЇГ°ГЁГ®ГЎГ°ГҐГ«ГЁ %s", ItemsInfo[itemid][itemName])), 4000);
         return 1;
     }
     return 0;
@@ -543,7 +543,7 @@ stock Treasure_HandleCef(playerid, const text[])
         }
         return 0;
     }
-    if(!strncmp(text, "mountain.testDrive.selectVehicle|", 33, true))
+    if(!strcmp(text, "mountain.testDrive.selectVehicle|", true, 33))
     {
         new separator = strfind(text, "|", true), selected = separator == -1 ? -1 : strval(text[separator + 1]);
         if(selected < 0) return 1;
@@ -555,11 +555,11 @@ stock Treasure_HandleCef(playerid, const text[])
             {
                 Treasure_Pos[pTemp[playerid][tCladId]][treasureSet] = true;
                 if(Treasure_HourDigCount > 0) Treasure_HourDigCount--;
-                return Treasure_Notify(playerid, "error", "Ошибка", "Недостаточно места в инвентаре. Клад возвращён", 3000);
+                return Treasure_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "ГЌГҐГ¤Г®Г±ГІГ ГІГ®Г·Г­Г® Г¬ГҐГ±ГІГ  Гў ГЁГ­ГўГҐГ­ГІГ Г°ГҐ. ГЉГ«Г Г¤ ГўГ®Г§ГўГ°Г Г№ВёГ­", 3000);
             }
             Treasure_DigCount[playerid]++;
             Treasure_SaveProgress(playerid);
-            Treasure_Notify(playerid, "succeeded", "Успешно", (str_f("Вы успешно достали из клада %s", ItemsInfo[itemid][itemName])), 5400);
+            Treasure_Notify(playerid, "succeeded", "Г“Г±ГЇГҐГёГ­Г®", (str_f("Г‚Г» ГіГ±ГЇГҐГёГ­Г® Г¤Г®Г±ГІГ Г«ГЁ ГЁГ§ ГЄГ«Г Г¤Г  %s", ItemsInfo[itemid][itemName])), 5400);
             SaveInventory(playerid);
             for(new i; i < 5; i++) TreasureIDPlayer[playerid][i] = -1, TreasureCountPlayer[playerid][i] = 0;
             Treasure_CloseRadar(playerid);
@@ -574,8 +574,8 @@ stock Treasure_HandleCef(playerid, const text[])
             new itemid = Treasure_ExchangeItem[playerid];
             new slot = ItemsInfo[itemid][itemAccesotySlot];
             new body[700];
-            format(body, sizeof(body), "{FFFFFF}Предмет: {FDCF28}%s{FFFFFF}\n\nХарактеристики предмета загружены из базы инвентаря.\n\n{FFFFFF}Слот аксессуара: {3CE564}%d\n{FFFFFF}Цена: {3CE564}%d R-Cola\n\n{FFFFFF}Вы действительно хотите купить этот предмет?", ItemsInfo[itemid][itemName], slot, Treasure_ExchangePrices[selected]);
-            SPD(playerid, 1347, DIALOG_STYLE_MSGBOX, "{F15F2C}Подтверждение", body, "Далее", "Закрыть");
+            format(body, sizeof(body), "{FFFFFF}ГЏГ°ГҐГ¤Г¬ГҐГІ: {FDCF28}%s{FFFFFF}\n\nГ•Г Г°Г ГЄГІГҐГ°ГЁГ±ГІГЁГЄГЁ ГЇГ°ГҐГ¤Г¬ГҐГІГ  Г§Г ГЈГ°ГіГ¦ГҐГ­Г» ГЁГ§ ГЎГ Г§Г» ГЁГ­ГўГҐГ­ГІГ Г°Гї.\n\n{FFFFFF}Г‘Г«Г®ГІ Г ГЄГ±ГҐГ±Г±ГіГ Г°Г : {3CE564}%d\n{FFFFFF}Г–ГҐГ­Г : {3CE564}%d R-Cola\n\n{FFFFFF}Г‚Г» Г¤ГҐГ©Г±ГІГўГЁГІГҐГ«ГјГ­Г® ГµГ®ГІГЁГІГҐ ГЄГіГЇГЁГІГј ГЅГІГ®ГІ ГЇГ°ГҐГ¤Г¬ГҐГІ?", ItemsInfo[itemid][itemName], slot, Treasure_ExchangePrices[selected]);
+            SPD(playerid, 1347, DIALOG_STYLE_MSGBOX, "{F15F2C}ГЏГ®Г¤ГІГўГҐГ°Г¦Г¤ГҐГ­ГЁГҐ", body, "Г„Г Г«ГҐГҐ", "Г‡Г ГЄГ°Г»ГІГј");
             return 1;
         }
         return 0;
@@ -589,7 +589,7 @@ cmd:gotoklad(playerid)
     new found = -1;
     for(new i; i < sizeof(Treasure_Pos); i++)
         if(Treasure_Pos[i][treasureSet]) { found = i; break; }
-    if(found == -1) return SCM(playerid, COLOR_RED, "Сейчас на свалке нет свободных кладов.");
+    if(found == -1) return SCM(playerid, COLOR_RED, "Г‘ГҐГ©Г·Г Г± Г­Г  Г±ГўГ Г«ГЄГҐ Г­ГҐГІ Г±ГўГ®ГЎГ®Г¤Г­Г»Гµ ГЄГ«Г Г¤Г®Гў.");
     SetPlayerVirtualWorld(playerid, 0);
     SetPlayerInterior(playerid, 0);
     UpdatePlayerPos(playerid, Treasure_Pos[found][treasurePos][0], Treasure_Pos[found][treasurePos][1], Treasure_Pos[found][treasurePos][2], 0.0);
