@@ -1,0 +1,109 @@
+name: Publish Rodina Arzamas and Treasure patch
+on:
+  push:
+    branches:
+      - patch/arzamas-treasure-2027-01-01
+    paths:
+      - .github/workflows/publish-rodina-update.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Install archive tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip unar zip
+      - name: Extract original source archives
+        run: |
+          mkdir -p extracted/gamemodes extracted/modules
+          unar -force-overwrite -output-directory extracted/gamemodes gamemodes.rar
+          unzip -q modules.zip -d extracted/modules
+      - name: Apply source patch and build ZIP
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, lzma, shutil, zipfile
+          from pathlib import Path
+
+          parts = sorted(Path(".patch/arzamas/parts").glob("*.txt"))
+          if len(parts) != 9:
+              raise SystemExit(f"Ожидалось 9 частей payload, найдено: {len(parts)}")
+          packed = "".join(p.read_text(encoding="ascii").strip() for p in parts)
+          payload = json.loads(lzma.decompress(base64.b64decode(packed)).decode("utf-8"))
+
+          for target, info in payload["files"].items():
+              source = info["source"]
+              if source.startswith("gamemodes/"):
+                  src = Path("extracted/gamemodes") / source
+              else:
+                  src = Path("extracted/modules") / source
+              data = src.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+              lines = data.splitlines(keepends=True)
+              for start, end, encoded in reversed(info["edits"]):
+                  piece = base64.b64decode(encoded)
+                  lines[start:end] = [piece] if piece else []
+              result = b"".join(lines)
+              if hashlib.sha256(result).hexdigest() != info["result_sha256"]:
+                  raise SystemExit(f"Контрольная сумма не совпала: {target}")
+              out = Path(target)
+              out.parent.mkdir(parents=True, exist_ok=True)
+              out.write_bytes(result)
+
+          for target, encoded in payload["new_files"].items():
+              out = Path(target)
+              out.parent.mkdir(parents=True, exist_ok=True)
+              out.write_bytes(base64.b64decode(encoded))
+
+          readme = """# Rodina RP — Arzamas GIBDD and Treasure patch
+
+          Ветка содержит обновлённые исходники для замены в корне проекта.
+
+          ## Файлы
+          - gamemodes/rodina.pwn
+          - modules/core/cef/cases.inc
+          - modules/core/inventory/main.inc
+          - modules/itemsinfo.inc
+          - modules/s-treasure/main.inc — новый модуль
+          - modules/s-gibdd-arzamas/main.inc — новый модуль
+
+          ## Установка
+          Скачайте ZIP из patches/rodina-arzamas-treasure-2027-01-01.zip, распакуйте в корень проекта с заменой файлов. Перед заменой сделайте резервную копию.
+
+          ## Что ещё не завершено
+          - Не настроены таблицы выпадения/гарантий для кейсов 10, 11, 12, 13, 14 и 17.
+          - Действие ареста в меню ГИБДД (ID 134) не подключено к серверной логике.
+          - Нет полноценной очереди вызовов для пункта 50 и накопления заслуг по игровым событиям.
+          - Координата хранилища ГИБДД предварительная и требует проверки в игре.
+          - Исходники не были скомпилированы Pawn-компилятором и проверены на игровом сервере.
+          """
+          Path("PATCH-README.md").write_text(readme, encoding="utf-8")
+
+          patch_files = [
+              "gamemodes/rodina.pwn",
+              "modules/core/cef/cases.inc",
+              "modules/core/inventory/main.inc",
+              "modules/itemsinfo.inc",
+              "modules/s-treasure/main.inc",
+              "modules/s-gibdd-arzamas/main.inc",
+              "PATCH-README.md",
+          ]
+          archive = Path("patches/rodina-arzamas-treasure-2027-01-01.zip")
+          archive.parent.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+              for item in patch_files:
+                  z.write(item, arcname=item)
+
+          shutil.rmtree(".patch/arzamas/parts")
+          PY
+      - name: Commit patch files to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gamemodes/rodina.pwn modules/core/cef/cases.inc modules/core/inventory/main.inc modules/itemsinfo.inc modules/s-treasure/main.inc modules/s-gibdd-arzamas/main.inc PATCH-README.md patches/rodina-arzamas-treasure-2027-01-01.zip .patch
+          git commit -m "Add Rodina Arzamas GIBDD and treasure update"
+          git push origin HEAD:$GITHUB_REF_NAME
