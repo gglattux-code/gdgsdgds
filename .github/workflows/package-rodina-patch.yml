@@ -8,6 +8,7 @@ on:
       - modules/s-gibdd-arzamas/main.inc
       - modules/s-treasure/main.inc
       - modules/core/inventory/main.inc
+      - modules/itemsinfo.inc
 permissions:
   contents: write
 jobs:

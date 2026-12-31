@@ -7981,7 +7981,6 @@ new ItemsInfo[][item_info] =
 	{11958, "\xd1\xe5\xf0\xf2\xe8\xf4\xe8\xea\xe0\xf2 Range Rover Mansory", 1, true, true, true, false, false, 0, -1, {352.000000, 345.000000, 20.000000, 0.832324}, 0x333333FF},
 	{1649, "\xdf\xf9\xe8\xea \xc2\xee\xeb\xf8\xe5\xe1\xf1\xf2\xe2\xe0", 100, true, true, true, false, true, 0, -1, {0.000000, 0.000000, 0.000000, 1.000000}, 0x333333FF},
 
-    {1649, "Ящик Волшебства", 100, true, true, true, false, true, 0, -1, {0.000000, 0.000000, 0.000000, 1.000000}, 0x333333FF},
     {11962, "Сертификат Chevrolet Corvette CX Concept", 1, true, true, true, false, false, 0, -1, {352.000000, 345.000000, 20.000000, 0.832324}, 0x333333FF},
     {14327, "Одежда Новогодний Нефор", 1, true, true, true, false, false, 0, -1, {0.000000, 0.000000, 180.000000, 0.800000}, 0x333333FF},
     {13931, "Одежда Новогодний Заяц", 1, true, true, true, false, false, 0, -1, {0.000000, 0.000000, 180.000000, 0.800000}, 0x333333FF},
