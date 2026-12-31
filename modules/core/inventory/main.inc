@@ -2506,7 +2506,7 @@ stock SetPlayerAccessoryWeapon(playerid, item, count = 1)
 
 stock AddItem(playerid, itemid, amount = 1, color = 0, id = -1, enchant = 0, mending = -1, ending = 0, const numberData[] = "", time = 0, uid1 = 0)
 {
-if(itemid < 0 || itemid >= sizeof(ItemsInfo) || !amount) return false;
+	if(itemid < 0 || itemid >= sizeof(ItemsInfo) || !amount) return false;
 
 
 	if(IsAAks(itemid))

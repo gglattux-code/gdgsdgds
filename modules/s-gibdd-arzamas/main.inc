@@ -1,7 +1,4 @@
 new GIBDD_StorageCP = -1;
-new Text3D:GIBDD_StorageLabel = Text3D:INVALID_3DTEXT_ID;
-new GIBDD_HRActor = -1;
-new Text3D:GIBDD_HRLabel = Text3D:INVALID_3DTEXT_ID;
 new GIBDD_WorkSkin[MAX_PLAYERS];
 new GIBDD_PreviewSkin[MAX_PLAYERS];
 new GIBDD_SelectedSkin[MAX_PLAYERS];
@@ -55,9 +52,9 @@ stock GIBDD_Init()
 {
     mysql_tquery(mysql, "CREATE TABLE IF NOT EXISTS `gibdd_arzamas` (`account_id` INT NOT NULL, `work_skin` INT NOT NULL DEFAULT 0, `division` INT NOT NULL DEFAULT 0, `merit` INT NOT NULL DEFAULT 0, `merit_streak` INT NOT NULL DEFAULT 0, `merit_day` INT NOT NULL DEFAULT 0, `merit_spent` INT NOT NULL DEFAULT 0, `crime_points` INT NOT NULL DEFAULT 0, PRIMARY KEY (`account_id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     GIBDD_StorageCP = CreateDynamicCP(-21.1125, -6.8965, 1601.0000, 1.0, 11, 3);
-    GIBDD_StorageLabel = CreateDynamic3DTextLabel("\xd1\xea\xeb\xe0\xe4 \xe3\xee\xf0\xee\xe4\xf1\xea\xee\xe9 \xef\xee\xeb\xe8\xf6\xe8\xe8\n\n{FFFFFF}\xc2\xf1\xf2\xe0\\xed\xfc\xf2\xe5 \xed\xe0 \xec\xe5\xf1\xf2\xee, \xf7\xf2\xee\xe1\xfb \xee\xf2\xea\xf0\xfb\xf2\xfc \xf1\xea\xeb\xe0\xe4", 0xFAAC58FF, -21.1125, -6.8965, 1602.0000, 4.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, 11, 3);
-    GIBDD_HRActor = CreateDynamicActor(282, -18.5825, -3.3981, 1601.0000, 309.2608, true, 100.0, 11, 3);
-    GIBDD_HRLabel = CreateDynamic3DTextLabel("\xca\xe0\xe4\xf0\xee\xe2\xfb\xe9 \xe0\xe3\xe5\xed\xf2: \xcc\xe8\xf5\xe0\xe8\xeb\n{FFFFFF}\xca\xe0\xe4\xf0\xee\xe2\xee\xe5 \xe0\xe3\xe5\xed\xf2\xf1\xf2\xe2\xee", 0xC7AB65FF, -18.5825, -3.3981, 1602.3000, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, 11, 3);
+    CreateDynamic3DTextLabel("\xd1\xea\xeb\xe0\xe4 \xe3\xee\xf0\xee\xe4\xf1\xea\xee\xe9 \xef\xee\xeb\xe8\xf6\xe8\xe8\n\n{FFFFFF}\xc2\xf1\xf2\xe0\\xed\xfc\xf2\xe5 \xed\xe0 \xec\xe5\xf1\xf2\xee, \xf7\xf2\xee\xe1\xfb \xee\xf2\xea\xf0\xfb\xf2\xfc \xf1\xea\xeb\xe0\xe4", 0xFAAC58FF, -21.1125, -6.8965, 1602.0000, 4.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, 11, 3);
+    CreateDynamicActor(282, -18.5825, -3.3981, 1601.0000, 309.2608, true, 100.0, 11, 3);
+    CreateDynamic3DTextLabel("\xca\xe0\xe4\xf0\xee\xe2\xfb\xe9 \xe0\xe3\xe5\xed\xf2: \xcc\xe8\xf5\xe0\xe8\xeb\n{FFFFFF}\xca\xe0\xe4\xf0\xee\xe2\xee\xe5 \xe0\xe3\xe5\xed\xf2\xf1\xf2\xe2\xee", 0xC7AB65FF, -18.5825, -3.3981, 1602.3000, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, 11, 3);
     return 1;
 }
 
@@ -108,7 +105,7 @@ stock GIBDD_OpenUniform(playerid)
     executeEvent(playerid, 0, "window.executeEvent('event.shop.reset.selectedCategory', '[3]');");
     executeEvent(playerid, 0, "window.executeEvent('event.shop.reset.selectedCategory', '[4]');");
     executeEvent(playerid, 0, "window.executeEvent('event.shop.tabs.initialize', '[{\"title\":\"\xd0\xe0\xe7\xe4\xe5\xe2\xe0\xeb\xea\xe0\",\"description\":\"\xc7\xe4\xe5\xf1\xfc \xe2\xfb \xec\xee\xe6\xe5\xf2\xe5 \xed\xe0\xf1\xf2\xf0\xee\xe8\xf2\xfc \xf1\xe2\xee\xfe \xf0\xe0\xe1\xee\xf7\xf3\xfe \xee\xe4\xe5\xe6\xe4\xf3\",\"allIsFree\":true,\"tabs\":[{\"id\":0,\"title\":\"\xd4\xee\xf0\xec\xe0\"},{\"id\":1,\"title\":\"\xc2\xe5\xf0\xf5\"},{\"id\":2,\"title\":\"\xcd\xe8\xe7\"},{\"id\":3,\"title\":\"\xce\xe1\xf3\xe2\xfc\"},{\"id\":4,\"title\":\"\xc4\xee\xef\xee\xeb\xed\xe8\xf2\xe5\xeb\xfc\xed\xee\"}]}]');");
-    executeEvent(playerid, 0, "window.executeEvent('event.shop.items.initialize', '[{\"0\":[{\"id\":445,\"img\":\"dps1\",\"title\":\"Полиция 1 (id: 284)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":446,\"img\":\"pps1\",\"title\":\"Полиция 3 (id: 281)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":447,\"img\":\"pps2\",\"title\":\"Полиция 2 (id: 282)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":448,\"img\":\"pps3\",\"title\":\"Полиция 5 (id: 17)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":449,\"img\":\"rosgvard\",\"title\":\"Полиция 6 (id: 184)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":452,\"img\":\"maftur\",\"title\":\"Следственный комитет (муж.) (id: 979)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":453,\"img\":\"stmaf\",\"title\":\"Криминалистический отдел (муж.) (id: 980)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":454,\"img\":\"kolek\",\"title\":\"Оперативный отдел (муж.) (id: 978)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]}],\"1\":[],\"2\":[],\"3\":[],\"4\":[]}]');");
+    executeEvent(playerid, 0, "window.executeEvent('event.shop.items.initialize', '[{\"0\":[{\"id\":445,\"img\":\"dps1\",\"title\":\"ГЏГ®Г«ГЁГ¶ГЁГї 1 (id: 284)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":446,\"img\":\"pps1\",\"title\":\"ГЏГ®Г«ГЁГ¶ГЁГї 3 (id: 281)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":447,\"img\":\"pps2\",\"title\":\"ГЏГ®Г«ГЁГ¶ГЁГї 2 (id: 282)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":448,\"img\":\"pps3\",\"title\":\"ГЏГ®Г«ГЁГ¶ГЁГї 5 (id: 17)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":449,\"img\":\"rosgvard\",\"title\":\"ГЏГ®Г«ГЁГ¶ГЁГї 6 (id: 184)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":452,\"img\":\"maftur\",\"title\":\"Г‘Г«ГҐГ¤Г±ГІГўГҐГ­Г­Г»Г© ГЄГ®Г¬ГЁГІГҐГІ (Г¬ГіГ¦.) (id: 979)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":453,\"img\":\"stmaf\",\"title\":\"ГЉГ°ГЁГ¬ГЁГ­Г Г«ГЁГ±ГІГЁГ·ГҐГ±ГЄГЁГ© Г®ГІГ¤ГҐГ« (Г¬ГіГ¦.) (id: 980)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]},{\"id\":454,\"img\":\"kolek\",\"title\":\"ГЋГЇГҐГ°Г ГІГЁГўГ­Г»Г© Г®ГІГ¤ГҐГ« (Г¬ГіГ¦.) (id: 978)\",\"price\":1,\"priceType\":\"cash\",\"colors\":[]}],\"1\":[],\"2\":[],\"3\":[],\"4\":[]}]');");
     executeEvent(playerid, 0, "window.executeEvent('event.setActiveView', '[\"ShopCatalog\"]');");
     executeEvent(playerid, 0, "window.executeEvent('cef.toggleServerCursor', '[true,true]');");
     executeEvent(playerid, 0, "window.executeEvent('cef.hud.updateVisibleComponents', JSON.stringify([[]]));");
@@ -141,8 +138,8 @@ stock GIBDD_OpenHR(playerid)
         if(cache_num_rows()) cache_get_value_name_int(0, "cnt", count[d]);
         cache_delete(divisionCache);
     }
-    format(body, sizeof(body), "{FFFFFF}№\t{FFFFFF}Подразделение\t{FFFFFF}Свободно мест\n[1]\tСледственный комитет\t%d\n[2]\tЭкспертно-криминалистический центр\t%d\n[3]\tОперативно-розыскная часть\t%d\n[4]\tСОБР\t%d\n{FFFF00}[5]\t{FFFF00}Как вступить в подразделение\t{FFFFFF}", GIBDD_DivisionCapacity[0]-count[0], GIBDD_DivisionCapacity[1]-count[1], GIBDD_DivisionCapacity[2]-count[2], GIBDD_DivisionCapacity[3]-count[3]);
-    return SPD(playerid, 1598, DIALOG_STYLE_TABLIST_HEADERS, "{F15F2C}Кадровое агентство", body, "Выбрать", "Выход");
+    format(body, sizeof(body), "{FFFFFF}В№\t{FFFFFF}ГЏГ®Г¤Г°Г Г§Г¤ГҐГ«ГҐГ­ГЁГҐ\t{FFFFFF}Г‘ГўГ®ГЎГ®Г¤Г­Г® Г¬ГҐГ±ГІ\n[1]\tГ‘Г«ГҐГ¤Г±ГІГўГҐГ­Г­Г»Г© ГЄГ®Г¬ГЁГІГҐГІ\t%d\n[2]\tГќГЄГ±ГЇГҐГ°ГІГ­Г®-ГЄГ°ГЁГ¬ГЁГ­Г Г«ГЁГ±ГІГЁГ·ГҐГ±ГЄГЁГ© Г¶ГҐГ­ГІГ°\t%d\n[3]\tГЋГЇГҐГ°Г ГІГЁГўГ­Г®-Г°Г®Г§Г»Г±ГЄГ­Г Гї Г·Г Г±ГІГј\t%d\n[4]\tГ‘ГЋГЃГђ\t%d\n{FFFF00}[5]\t{FFFF00}ГЉГ ГЄ ГўГ±ГІГіГЇГЁГІГј Гў ГЇГ®Г¤Г°Г Г§Г¤ГҐГ«ГҐГ­ГЁГҐ\t{FFFFFF}", GIBDD_DivisionCapacity[0]-count[0], GIBDD_DivisionCapacity[1]-count[1], GIBDD_DivisionCapacity[2]-count[2], GIBDD_DivisionCapacity[3]-count[3]);
+    return SPD(playerid, 1598, DIALOG_STYLE_TABLIST_HEADERS, "{F15F2C}ГЉГ Г¤Г°Г®ГўГ®ГҐ Г ГЈГҐГ­ГІГ±ГІГўГ®", body, "Г‚Г»ГЎГ°Г ГІГј", "Г‚Г»ГµГ®Г¤");
 }
 
 stock GIBDD_ShowDivision(playerid, division)
@@ -204,7 +201,7 @@ stock GIBDD_OpenStorage(playerid)
 stock GIBDD_ShowStorageOptions(playerid)
 {
     if(!GIBDD_IsMember(playerid) || !GIBDD_IsInBuilding(playerid) || !TeamDuty{playerid}) return 0;
-    return SPD(playerid, 723, DIALOG_STYLE_LIST, "{F15F2C}Склад городской полиции", "- Взять табельное оружие\n- Взять дубинку и бронежилет\n- Взять щит [5 ранг]\n- Взять одежду и набор [6 ранг]\n- Зоны влияния", "Выбрать", "Закрыть");
+    return SPD(playerid, 723, DIALOG_STYLE_LIST, "{F15F2C}Г‘ГЄГ«Г Г¤ ГЈГ®Г°Г®Г¤Г±ГЄГ®Г© ГЇГ®Г«ГЁГ¶ГЁГЁ", "- Г‚Г§ГїГІГј ГІГ ГЎГҐГ«ГјГ­Г®ГҐ Г®Г°ГіГ¦ГЁГҐ\n- Г‚Г§ГїГІГј Г¤ГіГЎГЁГ­ГЄГі ГЁ ГЎГ°Г®Г­ГҐГ¦ГЁГ«ГҐГІ\n- Г‚Г§ГїГІГј Г№ГЁГІ [5 Г°Г Г­ГЈ]\n- Г‚Г§ГїГІГј Г®Г¤ГҐГ¦Г¤Гі ГЁ Г­Г ГЎГ®Г° [6 Г°Г Г­ГЈ]\n- Г‡Г®Г­Г» ГўГ«ГЁГїГ­ГЁГї", "Г‚Г»ГЎГ°Г ГІГј", "Г‡Г ГЄГ°Г»ГІГј");
 }
 
 stock GIBDD_StoreMakarov(playerid, amount)
@@ -271,7 +268,7 @@ stock GIBDD_InfluenceZone(playerid)
 stock GIBDD_ShowCalls(playerid)
 {
     if(!GIBDD_IsMember(playerid) || !TeamDuty{playerid}) return 0;
-    return SPD(playerid, 0, DIALOG_STYLE_MSGBOX, "{F15F2C}Список вызовов", "На данный момент нет вызовов", "Закрыть", "");
+    return SPD(playerid, 0, DIALOG_STYLE_MSGBOX, "{F15F2C}Г‘ГЇГЁГ±Г®ГЄ ГўГ»Г§Г®ГўГ®Гў", "ГЌГ  Г¤Г Г­Г­Г»Г© Г¬Г®Г¬ГҐГ­ГІ Г­ГҐГІ ГўГ»Г§Г®ГўГ®Гў", "Г‡Г ГЄГ°Г»ГІГј", "");
 }
 
 stock GIBDD_ShowWanted(playerid)
@@ -538,8 +535,8 @@ stock GIBDD_HandleDialog(playerid, dialogid, response, listitem, const inputtext
         if(mode == 2)
         {
             new targetid = GIBDD_TicketOfficer[playerid], stars, reason[96];
-            if(!IsPlayerConnected(targetid) || sscanf(inputtext, "P<,>ds[96]", stars, reason) || stars < 1 || stars > 6 || !reason[0]) return SCM(playerid, COLOR_RED, "[Ошибка] Формат: звезды, причина.");
-            if(!ProxDetectorS(5.0, playerid, targetid)) return GIBDD_Notify(playerid, "error", "Ошибка", "Игрок слишком далеко", 1800);
+            if(!IsPlayerConnected(targetid) || sscanf(inputtext, "P<,>ds[96]", stars, reason) || stars < 1 || stars > 6 || !reason[0]) return SCM(playerid, COLOR_RED, "[ГЋГёГЁГЎГЄГ ] Г”Г®Г°Г¬Г ГІ: Г§ГўГҐГ§Г¤Г», ГЇГ°ГЁГ·ГЁГ­Г .");
+            if(!ProxDetectorS(5.0, playerid, targetid)) return GIBDD_Notify(playerid, "error", "ГЋГёГЁГЎГЄГ ", "Г€ГЈГ°Г®ГЄ Г±Г«ГЁГёГЄГ®Г¬ Г¤Г Г«ГҐГЄГ®", 1800);
             return callcmd::su(playerid, (str_f("%d %d %s", targetid, stars, reason)));
         }
         if(mode == 3)

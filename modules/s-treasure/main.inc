@@ -52,8 +52,6 @@ new TreasurePrize[][E_TREASURE_PRIZE] = {
 
 new Treasure_GalaktionPickup = -1;
 new Treasure_ExchangePickup = -1;
-new Text3D:Treasure_GalaktionLabel = Text3D:INVALID_3DTEXT_ID;
-new Text3D:Treasure_ExchangeLabel = Text3D:INVALID_3DTEXT_ID;
 new Treasure_InYard[MAX_PLAYERS];
 new Treasure_View[MAX_PLAYERS];
 new Treasure_SelectedPrize[MAX_PLAYERS];
@@ -83,8 +81,8 @@ stock Treasure_Init()
     mysql_tquery(mysql, "CREATE TABLE IF NOT EXISTS `treasure_player` (`account_id` INT NOT NULL, `dug` INT NOT NULL DEFAULT 0, PRIMARY KEY (`account_id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     Treasure_GalaktionPickup = CreateDynamicPickup(19197, 23, 722.9733, -1010.9571, 32.0040, -1);
     Treasure_ExchangePickup = CreateDynamicPickup(19197, 23, 719.2059, -1005.6346, 32.2513, -1);
-    Treasure_GalaktionLabel = CreateDynamic3DTextLabel("Ãàëàêòèîí\n{D3D3D3}Ïðîäàâåö", 0xC7AB65FF, 722.6191, -1011.5609, 32.7040, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
-    Treasure_ExchangeLabel = CreateDynamic3DTextLabel("[ Îáìåííèê ]\n\n{FFFFFF}Çäåñü ìîæíî îáìåíÿòü êðûøêè íà ïîäàðêè", 0x73B461FF, 719.2059, -1005.6346, 32.9513, 8.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
+    CreateDynamic3DTextLabel("Ãàëàêòèîí\n{D3D3D3}Ïðîäàâåö", 0xC7AB65FF, 722.6191, -1011.5609, 32.7040, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
+    CreateDynamic3DTextLabel("[ Îáìåííèê ]\n\n{FFFFFF}Çäåñü ìîæíî îáìåíÿòü êðûøêè íà ïîäàðêè", 0x73B461FF, 719.2059, -1005.6346, 32.9513, 8.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
     Treasure_HourStamp = gettime();
     Treasure_HourDigCount = 0;
     for(new i; i < sizeof(Treasure_Pos); i++) Treasure_Pos[i][treasureSet] = true;
