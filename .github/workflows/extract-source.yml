@@ -3,12 +3,9 @@ on:
   push:
     branches:
       - full-update-2026-12-31
-    paths:
-      - .github/workflows/extract-source.yml
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -23,7 +20,7 @@ jobs:
           mkdir -p extracted/gamemodes extracted/modules
           unar -force-overwrite -output-directory extracted/gamemodes gamemodes.rar
           unzip -q modules.zip -d extracted/modules
-          find extracted -maxdepth 5 -type f | sort > extracted-file-list.txt
+          find extracted -type f | sort > extracted-file-list.txt
           cat extracted-file-list.txt
           zip -qr extracted-source.zip extracted extracted-file-list.txt
       - uses: actions/upload-artifact@v4
