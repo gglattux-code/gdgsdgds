@@ -5,6 +5,9 @@ on:
       - patch/arzamas-treasure-2027-01-01
     paths:
       - .github/workflows/package-rodina-patch.yml
+      - modules/s-gibdd-arzamas/main.inc
+      - modules/s-treasure/main.inc
+      - modules/core/inventory/main.inc
 permissions:
   contents: write
 jobs:
