@@ -69457,11 +69457,9 @@ IPacket:220(playerid, BitStream:bs)
                     }
                     Winter_OpenBattlePassChooser(playerid);
                 }
-				case 70: {
-					if(pTemp[playerid][tZoneStats]) {
-						if(IsPlayerInRangeOfPoint(playerid, 2.0, Treasure_Pos[pTemp[playerid][tCladId]][treasurePos][0], Treasure_Pos[pTemp[playerid][tCladId]][treasurePos][1], Treasure_Pos[pTemp[playerid][tCladId]][treasurePos][2]) && Treasure_Pos[pTemp[playerid][tCladId]][treasureSet]) TreasureFunction(playerid, 3);
-						else Treasure_Notify(playerid, "error", "Ошибка", "Здесь нечего выкапывать", 2300);
-					}
+				case 70:
+				{
+					if(pTemp[playerid][tZoneStats]) TreasureFunction(playerid, 3);
 				}
 				case 82:
 				{
