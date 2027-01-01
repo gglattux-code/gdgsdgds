@@ -1,0 +1,84 @@
+name: Normalize treasure source encoding and package
+on:
+  push:
+    branches:
+      - patch/arzamas-treasure-2027-01-01
+    paths:
+      - .github/workflows/normalize-treasure-encoding.yml
+permissions:
+  contents: write
+jobs:
+  normalize-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore CP1251 strings and rebuild ZIP
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+
+          module = Path("modules/s-treasure/main.inc")
+          raw = module.read_bytes()
+          try:
+              text = raw.decode("utf-8")
+          except UnicodeDecodeError:
+              text = None
+
+          if text is not None and "Ãàëàêòèîí" in text:
+              mapping = {
+                  0x0402: 0x80, 0x0403: 0x81, 0x201A: 0x82, 0x0453: 0x83,
+                  0x201E: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87,
+                  0x20AC: 0x88, 0x2030: 0x89, 0x0409: 0x8A, 0x2039: 0x8B,
+                  0x040A: 0x8C, 0x040C: 0x8D, 0x040B: 0x8E, 0x040F: 0x8F,
+                  0x0452: 0x90, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93,
+                  0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97,
+                  0x2122: 0x99, 0x0459: 0x9A, 0x203A: 0x9B, 0x045A: 0x9C,
+                  0x045C: 0x9D, 0x045B: 0x9E, 0x045F: 0x9F, 0x040E: 0xA1,
+                  0x045E: 0xA2, 0x0408: 0xA3, 0x0490: 0xA5, 0x0401: 0xA8,
+                  0x0404: 0xAA, 0x0407: 0xAF, 0x0406: 0xB2, 0x0456: 0xB3,
+                  0x0491: 0xB4, 0x0451: 0xB8, 0x2116: 0xB9, 0x0454: 0xBA,
+                  0x0458: 0xBC, 0x0405: 0xBD, 0x0455: 0xBE, 0x0457: 0xBF
+              }
+              encoded = bytearray()
+              for ch in text:
+                  cp = ord(ch)
+                  if cp <= 0xFF:
+                      encoded.append(cp)
+                  elif cp in mapping:
+                      encoded.append(mapping[cp])
+                  else:
+                      raise SystemExit(f"Cannot safely encode treasure module character U+{cp:04X}")
+              data = bytes(encoded)
+              if b"\xC3\x83\xC3\xA0" in data or b"??????" in data:
+                  raise SystemExit("Treasure source still contains double-encoded text or replacement marks")
+              module.write_bytes(data)
+
+          patch_files = [
+              "gamemodes/rodina.pwn",
+              "modules/core/cef/cases.inc",
+              "modules/core/inventory/main.inc",
+              "modules/itemsinfo.inc",
+              "modules/s-treasure/main.inc",
+              "modules/s-gibdd-arzamas/main.inc",
+              "PATCH-README.md",
+          ]
+          archive = Path("patches/rodina-arzamas-treasure-2027-01-01.zip")
+          archive.parent.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+              for item in patch_files:
+                  z.write(item, arcname=item)
+          with zipfile.ZipFile(archive, "r") as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt ZIP member: {bad}")
+          PY
+      - name: Commit corrected module and archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modules/s-treasure/main.inc patches/rodina-arzamas-treasure-2027-01-01.zip
+          git commit -m "Normalize treasure module text and refresh patch archive"
+          git push origin HEAD:$GITHUB_REF_NAME
