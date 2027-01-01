@@ -1,4 +1,4 @@
-name: Normalize treasure source encoding and package
+name: Package corrected treasure CEF
 on:
   push:
     branches:
@@ -8,84 +8,31 @@ on:
 permissions:
   contents: write
 jobs:
-  normalize-and-package:
+  package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Repair mixed UTF-8 and CP1251 source text
+      - name: Keep source CP1251 and correct ShopCatalog browser
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import zipfile
 
-          path = Path("modules/s-treasure/main.inc")
-          raw = path.read_bytes()
-          cp1251 = {
-              0x0402:0x80,0x0403:0x81,0x201A:0x82,0x0453:0x83,0x201E:0x84,
-              0x2026:0x85,0x2020:0x86,0x2021:0x87,0x20AC:0x88,0x2030:0x89,
-              0x0409:0x8A,0x2039:0x8B,0x040A:0x8C,0x040C:0x8D,0x040B:0x8E,
-              0x040F:0x8F,0x0452:0x90,0x2018:0x91,0x2019:0x92,0x201C:0x93,
-              0x201D:0x94,0x2022:0x95,0x2013:0x96,0x2014:0x97,0x2122:0x99,
-              0x0459:0x9A,0x203A:0x9B,0x045A:0x9C,0x045C:0x9D,0x045B:0x9E,
-              0x045F:0x9F,0x040E:0xA1,0x045E:0xA2,0x0408:0xA3,0x00A4:0xA4,
-              0x0490:0xA5,0x00A6:0xA6,0x00A7:0xA7,0x0401:0xA8,0x00A9:0xA9,
-              0x0404:0xAA,0x00AB:0xAB,0x00AC:0xAC,0x00AD:0xAD,0x00AE:0xAE,
-              0x0407:0xAF,0x00B0:0xB0,0x00B1:0xB1,0x0406:0xB2,0x0456:0xB3,
-              0x0491:0xB4,0x00B5:0xB5,0x00B6:0xB6,0x00B7:0xB7,0x0451:0xB8,
-              0x2116:0xB9,0x0454:0xBA,0x00BB:0xBB,0x0458:0xBC,0x0405:0xBD,
-              0x0455:0xBE,0x0457:0xBF
-          }
-          for i in range(32):
-              cp1251[0x0410+i] = 0xC0+i
-              cp1251[0x0430+i] = 0xE0+i
-
-          out = bytearray()
-          i = 0
-          converted = 0
-          while i < len(raw):
-              first = raw[i]
-              size = 0
-              codepoint = None
-              if 0xC2 <= first <= 0xDF and i+1 < len(raw) and (raw[i+1] & 0xC0) == 0x80:
-                  size = 2
-                  codepoint = ((first & 0x1F) << 6) | (raw[i+1] & 0x3F)
-              elif 0xE0 <= first <= 0xEF and i+2 < len(raw) and (raw[i+1] & 0xC0) == 0x80 and (raw[i+2] & 0xC0) == 0x80:
-                  size = 3
-                  codepoint = ((first & 0x0F) << 12) | ((raw[i+1] & 0x3F) << 6) | (raw[i+2] & 0x3F)
-              elif 0xF0 <= first <= 0xF4 and i+3 < len(raw) and all((v & 0xC0) == 0x80 for v in raw[i+1:i+4]):
-                  size = 4
-                  codepoint = ((first & 0x07) << 18) | ((raw[i+1] & 0x3F) << 12) | ((raw[i+2] & 0x3F) << 6) | (raw[i+3] & 0x3F)
-
-              if size and codepoint is not None and codepoint in cp1251:
-                  out.append(cp1251[codepoint])
-                  i += size
-                  converted += 1
-              elif size and codepoint is not None and codepoint <= 0xFF:
-                  out.append(codepoint)
-                  i += size
-                  converted += 1
-              else:
-                  out.append(first)
-                  i += 1
-
-          if converted == 0:
-              raise SystemExit("Treasure source did not contain repairable UTF-8 runs")
-          fixed = bytes(out)
-          if b"\xC3\x83\xC3\xA0" in fixed:
-              raise SystemExit("Double-encoded Cyrillic fragments remain")
-          if b"\xC3\xE0\xEB\xE0\xEA" not in fixed:
-              raise SystemExit("Expected CP1251 Galaktion label was not recovered")
-
-          # Keep the correct desktop/mobile CEF browser IDs for ShopCatalog.
-          old_cursor = b"cursorPlayer(playerid, 57, true);"
-          new_cursor = b"cursorPlayer(playerid, GetPlayerLauncher(playerid) != 2 ? 1 : 57, true);"
-          if fixed.count(old_cursor) != 2:
-              raise SystemExit(f"Expected two ShopCatalog cursor calls, got {fixed.count(old_cursor)}")
-          fixed = fixed.replace(old_cursor, new_cursor)
-
-          path.write_bytes(fixed)
+          module = Path("modules/s-treasure/main.inc")
+          data = module.read_bytes()
+          expected = b"\xC3\xE0\xEB\xE0\xEA\xF2\xE8\xEE\xED"
+          if expected not in data:
+              raise SystemExit("Treasure source is not in the expected CP1251 encoding")
+          if b"\xC3\x83\xC3\xA0" in data:
+              raise SystemExit("Double-encoded Cyrillic bytes detected")
+          old = b"cursorPlayer(playerid, 57, true);"
+          new = b"cursorPlayer(playerid, GetPlayerLauncher(playerid) != 2 ? 1 : 57, true);"
+          count = data.count(old)
+          if count != 2:
+              raise SystemExit(f"Expected two ShopCatalog cursor calls, got {count}")
+          module.write_bytes(data.replace(old, new))
 
           patch_files = [
               "gamemodes/rodina.pwn",
@@ -111,5 +58,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add modules/s-treasure/main.inc patches/rodina-arzamas-treasure-2027-01-01.zip
-          git commit -m "Repair treasure CP1251 text and refresh patch archive"
+          git commit -m "Fix desktop/mobile treasure CEF cursor and refresh ZIP"
           git push origin HEAD:$GITHUB_REF_NAME
