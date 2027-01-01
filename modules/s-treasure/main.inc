@@ -234,7 +234,7 @@ stock Treasure_ShowExchange(playerid)
     ShowTypeOpen[playerid] = 11;
     executeEvent(playerid, 0, "window.executeEvent('cef.hud.updateVisibleComponents', JSON.stringify([['walletMoney','needsInformation','serverInformation','wanted','weaponInformation','voiceChatSpeakers','questsInformation','radio','levelInformation','speedometer','banner','playerVipDuration',]]));");
     executeEvent(playerid, 0, "window.executeEvent('event.setActiveView', '[\"ShopCatalog\"]');");
-    cursorPlayer(playerid, 57, true);
+    cursorPlayer(playerid, GetPlayerLauncher(playerid) != 2 ? 1 : 57, true);
     hidePlayerHud(playerid);
     executeEvent(playerid, 0, "window.executeEvent('cef.hud.updateVisibleComponents', JSON.stringify([[]]));");
     executeEvent(playerid, 0, "window.executeEvent('event.mountain.testDrive.initializeText', '[{\"title\":\"Обменник\",\"desc\":\"Обменивайте крышечки на подарки\"}]');");
@@ -262,7 +262,7 @@ stock Treasure_ShowPrizeCatalog(playerid)
     ShowTypeOpen[playerid] = 10;
     executeEvent(playerid, 0, "window.executeEvent('cef.hud.updateVisibleComponents', JSON.stringify([[]]));");
     executeEvent(playerid, 0, "window.executeEvent('event.setActiveView', '[\"ShopCatalog\"]');");
-    cursorPlayer(playerid, 57, true);
+    cursorPlayer(playerid, GetPlayerLauncher(playerid) != 2 ? 1 : 57, true);
     hidePlayerHud(playerid);
     executeEvent(playerid, 0, "window.executeEvent('event.mountain.testDrive.initializeText', '[{\"title\":\"\\xCA\\xEB\\xE0\\xE4\",\"desc\":\"\\xD1\\xEE\\xE4\\xE5\\xF0\\xE6\\xE8\\xEC\\xEE \\xEA\\xEB\\xE0\\xE4\\xE0\"}]');");
     executeEvent(playerid, 0, (str_f("window.executeEvent('event.mountain.testDrive.addVehicles', '[[%s]]');", json)));
