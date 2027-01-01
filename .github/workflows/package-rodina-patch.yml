@@ -11,6 +11,7 @@ on:
       - modules/core/inventory/main.inc
       - modules/core/cef/cases.inc
       - modules/itemsinfo.inc
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
