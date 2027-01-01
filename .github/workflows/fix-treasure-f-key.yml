@@ -1,0 +1,49 @@
+name: Fix treasure F interaction
+on:
+  push:
+    branches:
+      - patch/arzamas-treasure-2027-01-01
+    paths:
+      - .github/workflows/fix-treasure-f-key.yml
+permissions:
+  contents: write
+jobs:
+  fix-f-key:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Delegate radius validation to treasure module
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("gamemodes/rodina.pwn")
+          source = path.read_bytes().decode("cp1251")
+          target = "TreasureFunction(playerid, 3)"
+          pos = source.find(target)
+          if pos < 0:
+              raise SystemExit("TreasureFunction F call not found")
+          start = source.rfind("\t\t\t\tcase 70:", 0, pos)
+          end = source.find("\t\t\t\tcase 82:", pos)
+          if start < 0 or end < 0:
+              raise SystemExit("F key case boundaries not found")
+          block = source[start:end]
+          if block.count(target) != 1 or "IsPlayerInRangeOfPoint(playerid, 2.0" not in block:
+              raise SystemExit("Unexpected F key handler; refusing to alter source")
+          replacement = (
+              "\t\t\t\tcase 70:\n"
+              "\t\t\t\t{\n"
+              "\t\t\t\t\tif(pTemp[playerid][tZoneStats]) TreasureFunction(playerid, 3);\n"
+              "\t\t\t\t}\n"
+          )
+          path.write_bytes((source[:start] + replacement + source[end:]).encode("cp1251"))
+          PY
+      - name: Commit F key correction
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gamemodes/rodina.pwn
+          git commit -m "Use detector-specific radius for treasure excavation"
+          git push origin HEAD:$GITHUB_REF_NAME
