@@ -52,7 +52,7 @@ new TreasurePrize[][E_TREASURE_PRIZE] = {
     {5295, 1},
     {5295, 1},
     {5295, 1},
-    {1209, 50}
+
 };
 
 new Treasure_GalaktionPickup = -1;
@@ -253,7 +253,8 @@ stock Treasure_ShowPrizeCatalog(playerid)
         if(itemid < 0 || itemid >= sizeof(ItemsInfo) || amount < 1) continue;
         price = (itemid == 2 || itemid == 1209) ? amount : 0;
         if(count) strcat(json, ",", sizeof(json));
-        format(entry, sizeof(entry), "{\"id\":%d,\"title\":\"%s\",\"img\":\"%d.webp\",\"price\":%d}", i, ItemsInfo[itemid][itemName], itemid, price);
+        if(itemid == 2) format(entry, sizeof(entry), "{\"id\":%d,\"title\":\"\\xD3\\xEA\\xF0\\xEE\\xEF\",\"img\":\"%d.webp\",\"price\":%d}", i, itemid, price);
+        else format(entry, sizeof(entry), "{\"id\":%d,\"title\":\"%s\",\"img\":\"%d.webp\",\"price\":%d}", i, ItemsInfo[itemid][itemName], itemid, price);
         strcat(json, entry, sizeof(json)); count++;
     }
     if(!count) return 0;
@@ -343,16 +344,11 @@ stock TreasureFunction(playerid, id_function, id = 0)
             for(new i; i < 5; i++)
             {
                 new prize_index = random(sizeof(TreasurePrize));
-                if(TreasurePrize[prize_index][MaxCount] > 1)
-                {
-                    TreasureIDPlayer[playerid][i] = TreasurePrize[prize_index][TreasureItem];
-                    TreasureCountPlayer[playerid][i] = random(TreasurePrize[prize_index][MaxCount]) + 1;
-                }
-                else
-                {
-                    TreasureIDPlayer[playerid][i] = TreasurePrize[prize_index][TreasureItem];
-                    TreasureCountPlayer[playerid][i] = 1;
-                }
+                new itemid = TreasurePrize[prize_index][TreasureItem];
+                TreasureIDPlayer[playerid][i] = itemid;
+                if(itemid == 2 || itemid == 1209) TreasureCountPlayer[playerid][i] = TreasurePrize[prize_index][MaxCount];
+                else if(TreasurePrize[prize_index][MaxCount] > 1) TreasureCountPlayer[playerid][i] = random(TreasurePrize[prize_index][MaxCount]) + 1;
+                else TreasureCountPlayer[playerid][i] = 1;
             }
             Treasure_Pos[pTemp[playerid][tCladId]][treasureSet] = false;
             Treasure_HourDigCount++;
