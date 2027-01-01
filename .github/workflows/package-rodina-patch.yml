@@ -7,7 +7,9 @@ on:
       - .github/workflows/package-rodina-patch.yml
       - modules/s-gibdd-arzamas/main.inc
       - modules/s-treasure/main.inc
+      - gamemodes/rodina.pwn
       - modules/core/inventory/main.inc
+      - modules/core/cef/cases.inc
       - modules/itemsinfo.inc
 permissions:
   contents: write

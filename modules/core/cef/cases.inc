@@ -91,7 +91,7 @@ stock playerCaseViewer(playerid, id_case, type_open = 0)
         }
     }
     if(!listed || case_i == -1)
-        return sendAlert(playerid, 2, "Кейсы", "Этот кейс ещё не настроен на сервере", 3500);
+        return sendAlert(playerid, 2, "ГЉГҐГ©Г±Г»", "ГќГІГ®ГІ ГЄГҐГ©Г± ГҐГ№Вё Г­ГҐ Г­Г Г±ГІГ°Г®ГҐГ­ Г­Г  Г±ГҐГ°ГўГҐГ°ГҐ", 3500);
 
     for(new i; i < 3; i++)
         if(pTemp[playerid][tCasePrizes][i] != -1)
@@ -181,7 +181,7 @@ public Case_SendRewardsResult(playerid, accountid, case_id)
     if(!reward_count)
         return 0;
 
-    format(event_payload, sizeof(event_payload), "window.executeEvent('openCase.initializeRewards', `[[%s]]`);", reward_json);
+    format(event_payload, sizeof(event_payload), "window.executeEvent('openCase.initializeRewards', '[[%s]]');", reward_json);
 
     switch(GetPlayerLauncher(playerid))
     {
